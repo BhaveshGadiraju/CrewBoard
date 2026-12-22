@@ -1,0 +1,7 @@
+.next
+.work
+package-lock.json
+next-env.d.ts
+coverage
+playwright-report
+test-results

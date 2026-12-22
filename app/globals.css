@@ -1,0 +1,28 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+
+@theme {
+  --color-background: #faf8f1;
+  --color-foreground: #192f28;
+  --color-card: #fffefb;
+  --color-primary: #17634a;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #53635b;
+  --color-border: #d9ded4;
+  --color-ring: #17634a;
+  --color-destructive: #aa3429;
+  --color-apricot: #fa8862;
+  --color-butter: #ffcf59;
+  --color-mint: #99d6b0;
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --radius-card: 1rem;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 4px;
+  }
+}
