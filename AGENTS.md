@@ -16,4 +16,4 @@
 14. Update affected docs, contracts and diagrams with architectural changes. Add forward migrations for deployed schemas.
 15. Explain significant technical decisions, trade-offs and unresolved questions in the handoff.
 
-Follow [development conventions](docs/DEVELOPMENT_GUIDE.md). The initial database deliberately denies client access. Open only the required operations with tested policies.
+Follow [development conventions](docs/DEVELOPMENT_GUIDE.md). Clients cannot write to tables. Add a database function with tests for each new write.

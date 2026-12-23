@@ -3,8 +3,14 @@ import { z } from "zod";
 const origin = z.string().refine((value) => {
   if (!URL.canParse(value)) return false;
   const url = new URL(value);
-  return ["https:", "http:"].includes(url.protocol) &&
-    !url.username && !url.password && url.pathname === "/" && !url.search && !url.hash;
+  return (
+    ["https:", "http:"].includes(url.protocol) &&
+    !url.username &&
+    !url.password &&
+    url.pathname === "/" &&
+    !url.search &&
+    !url.hash
+  );
 });
 
 export function appUrl() {
@@ -19,6 +25,10 @@ const publicConfig = z.object({
     .min(1)
     .refine((value) => !value.startsWith("sb_secret_")),
 });
+
+export function hasSupabase() {
+  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+}
 
 export function supabaseConfig() {
   const result = publicConfig.safeParse({

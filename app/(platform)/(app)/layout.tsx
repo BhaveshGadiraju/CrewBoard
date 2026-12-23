@@ -1,0 +1,98 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Bell, LogOut, Plus } from "lucide-react";
+import { signOut } from "@/app/actions/auth";
+import { MobileMenu, NavLinks } from "@/components/layout/nav";
+import { Avatar, Logo } from "@/components/shared/figure";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { getMyCommunities, getUnreadCount, requireProfile } from "@/lib/data";
+
+export default async function AppLayout({ children }: { children: ReactNode }) {
+  const me = await requireProfile();
+  const [communities, unread] = await Promise.all([getMyCommunities(), getUnreadCount()]);
+
+  const sidebar = (
+    <div className="grid gap-6">
+      <ButtonLink href="/tasks/new">
+        <Plus aria-hidden="true" className="size-4" /> Ask for help
+      </ButtonLink>
+      <NavLinks />
+      {communities.length > 0 && (
+        <nav aria-labelledby="your-communities">
+          <h2 id="your-communities" className="px-3 text-sm font-semibold text-muted">
+            Your communities
+          </h2>
+          <ul className="mt-1">
+            {communities.map((community) => (
+              <li key={community.id}>
+                <Link
+                  href={`/communities/${community.slug}`}
+                  className="flex min-h-11 items-center rounded-lg px-3 wrap-anywhere hover:bg-foreground/5"
+                >
+                  {community.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <div className="border-t border-border pt-4">
+        <p className="flex items-center gap-3 px-3 font-semibold wrap-anywhere">
+          <Avatar id={me.id} className="size-9" />
+          {me.name}
+        </p>
+        <form action={signOut} className="mt-2">
+          <Button
+            type="submit"
+            variant="ghost"
+            className="w-full justify-start gap-3 px-3 font-normal"
+          >
+            <LogOut aria-hidden="true" className="size-5" /> Log out
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="lg:grid lg:grid-cols-[17rem_1fr]">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+      <aside className="sticky top-0 hidden h-svh overflow-y-auto border-r border-border bg-card p-4 lg:block">
+        <Link href="/dashboard" className="mb-6 flex min-h-11 items-center px-2 text-primary">
+          <Logo />
+        </Link>
+        {sidebar}
+      </aside>
+      <div className="min-w-0">
+        <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-2 border-b border-border bg-background px-3 sm:px-8">
+          <MobileMenu>{sidebar}</MobileMenu>
+          <Link href="/dashboard" className="text-primary lg:hidden">
+            <Logo />
+          </Link>
+          <ButtonLink href="/notifications" variant="ghost" className="relative px-3 lg:ml-auto">
+            <Bell aria-hidden="true" className="size-5" />
+            <span className="max-sm:sr-only">Inbox</span>
+            {unread > 0 && (
+              <span className="min-w-5 rounded-full bg-apricot px-1.5 text-center text-xs leading-5 font-bold text-ink">
+                {unread > 99 ? "99+" : unread}
+                <span className="sr-only"> unread</span>
+              </span>
+            )}
+          </ButtonLink>
+        </header>
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto grid max-w-5xl gap-10 px-4 py-8 outline-none sm:px-8 sm:py-10"
+        >
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

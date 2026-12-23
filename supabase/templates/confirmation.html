@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <body
+    style="
+      margin: 0;
+      padding: 32px 16px;
+      background: #f5f7f2;
+      color: #14291f;
+      font-family: Arial, sans-serif;
+    "
+  >
+    <div
+      style="
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 32px;
+        background: #ffffff;
+        border-radius: 16px;
+      "
+    >
+      <p style="margin: 0 0 24px; font-size: 20px; font-weight: bold; color: #17634a">Crewboard</p>
+      <h1 style="margin: 0 0 12px; font-size: 24px">Confirm your email</h1>
+      <p style="margin: 0 0 24px; font-size: 16px; line-height: 24px">
+        One click and you can set up your profile and find your crew.
+      </p>
+      <a
+        href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email"
+        style="
+          display: inline-block;
+          padding: 14px 20px;
+          border-radius: 8px;
+          background: #17634a;
+          color: #ffffff;
+          font-weight: bold;
+          text-decoration: none;
+        "
+        >Confirm email</a
+      >
+      <p style="margin: 24px 0 0; font-size: 14px; line-height: 20px; color: #53635b">
+        If you didn't sign up for Crewboard, you can ignore this email.
+      </p>
+    </div>
+  </body>
+</html>

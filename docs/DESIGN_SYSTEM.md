@@ -1,21 +1,23 @@
 # Crewboard design system
 
-**Good people. Great things. Together.** Lead with the people and the work. Use direct verbs like “Ask for help” and “Apply to join”. The public introduction pairs a large headline with four figures gathering around a common center. Keep illustration accents away from dense working surfaces.
+**Good people. Great things. Together.** Lead with the people and the work. Use direct verbs like “Ask for help” and “Apply to join”. Four figures gathering around one piece of work are the brand idea. They form the logo, each person's avatar and the crew indicator, which fills one figure per person who joins. Keep large illustration on public pages.
 
 ## Tokens
 
 [app/globals.css](../app/globals.css) defines Tailwind theme values. Use semantic classes such as bg-background and text-foreground.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| background / card | #FAF8F1 / #FFFEFB | warm canvas and raised surfaces |
-| foreground / muted | #192F28 / #53635B | titles and secondary text |
-| primary / primary-foreground | #17634A / #FFFFFF | main action and its label |
-| border / ring | #D9DED4 / #17634A | separators and keyboard focus |
-| destructive | #AA3429 | destructive actions and errors |
-| apricot / butter / mint | #FA8862 / #FFCF59 / #99D6B0 | illustration and quiet highlights with dark text |
+| Token                        | Light                       | Dark              | Use                                    |
+| ---------------------------- | --------------------------- | ----------------- | -------------------------------------- |
+| background / card            | #F5F7F2 / #FFFFFF           | #0E1813 / #15231C | canvas and raised surfaces             |
+| foreground / muted           | #14291F / #53635B           | #E9F1EA / #A4B6AB | titles and secondary text              |
+| primary / primary-foreground | #17634A / #FFFFFF           | #8FD6B0 / #0C2118 | main action and its label              |
+| border / input               | #DBE2D8 / #7B8D83           | #293C32 / #6C8377 | separators and field outlines          |
+| tint                         | #E4F1E7                     | #1D3528           | tags, current page, unread and updates |
+| destructive                  | #AA3429                     | #FF9D8F           | destructive actions and errors         |
+| forest / cream / ink         | #0F4A37 / #FAF8F1 / #14291F | same              | brand panels and text on them          |
+| apricot / butter / mint      | #FA8862 / #FFCF59 / #99D6B0 | same              | figures and highlights, with ink text  |
 
-- Use Helvetica Neue or Arial for UI. Body 16/24, metadata 14/20, card titles 20/28 semibold, page titles 32/40. Reserve italic Georgia for short brand phrases. The public headline scales from 44 to 104px.
+- Use Instrument Sans for UI and Bricolage Grotesque (font-display) for headings, both self-hosted by next/font. Body 16/24, metadata 14/20, card titles 20/28 semibold, page titles 32/40. Reserve italic Georgia for short brand phrases. The public headline scales from 44 to 104px.
 - Use a 4px grid. Give related controls 8px, form rows 16px, cards 20–24px padding and sections 32–48px separation. Cap reading width near 65 characters.
 - Use rounded-lg (8px) for controls, rounded-card (16px) for cards, full circles for avatars. Use a 1px border for cards and Tailwind shadow-sm only for floating surfaces.
 
@@ -27,16 +29,16 @@ Task cards lead with a descriptive link, then the requester, community, deadline
 
 ## Navigation plan
 
-Public routes are /, /login and /signup. Only / exists today.
+Public routes are /, /login, /signup and /forgot-password. New accounts go through /onboarding.
 
-| Destination | Platform route |
-| --- | --- |
-| Home | /dashboard |
-| Explore | /explore |
-| My Tasks | /tasks, with /applications as a tab |
-| Communities | /communities and /communities/[slug] |
-| Profile | /profile and /profile/[id] |
-| Task details, create and edit | /tasks/[id], /tasks/new, /tasks/[id]/edit |
-| Inbox | /notifications |
+| Destination                   | Platform route                                           |
+| ----------------------------- | -------------------------------------------------------- |
+| Home                          | /dashboard                                               |
+| Explore                       | /explore                                                 |
+| My Tasks                      | /tasks, with posted, joined, applications and saved tabs |
+| Communities                   | /communities, /communities/new and /communities/[slug]   |
+| Profile                       | /profile and /profile/[id]                               |
+| Task details, create and edit | /tasks/[id], /tasks/new, /tasks/[id]/edit                |
+| Inbox                         | /notifications                                           |
 
-At 1024px and above use a left sidebar with the five main destinations and community switcher. Keep notifications in the header. Below 1024px use a compact header and labelled menu with Escape dismissal and focus return. Below 768px stack cards and collapse filters into a dialog. Test at 320px and 200% zoom. Mark current links with aria-current. Use 150ms color transitions on hover, 3px offset focus outlines, text contrast of at least 4.5:1 and reduced-motion alternatives.
+At 1024px and above use a left sidebar with the five main destinations and links to each community. Keep notifications in the header. Below 1024px use a compact header and labelled menu with Escape dismissal and focus return. Filters sit in a disclosure and live in the URL. On a request, put the person's next step first on small screens. Test at 320px and 200% zoom. Mark current links with aria-current. Use 150ms color transitions on hover, 3px offset focus outlines, text contrast of at least 4.5:1 and reduced-motion alternatives.

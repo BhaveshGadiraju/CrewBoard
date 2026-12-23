@@ -3,26 +3,91 @@
 @source "../components";
 
 @theme {
-  --color-background: #faf8f1;
-  --color-foreground: #192f28;
-  --color-card: #fffefb;
-  --color-primary: #17634a;
-  --color-primary-foreground: #ffffff;
-  --color-muted: #53635b;
-  --color-border: #d9ded4;
-  --color-ring: #17634a;
-  --color-destructive: #aa3429;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-tint: var(--tint);
+
+  /* Brand colors stay the same in light and dark. Pair the bright ones with ink. */
+  --color-forest: #0f4a37;
+  --color-cream: #faf8f1;
+  --color-ink: #14291f;
   --color-apricot: #fa8862;
   --color-butter: #ffcf59;
   --color-mint: #99d6b0;
-  --font-sans: "Helvetica Neue", Arial, sans-serif;
+
+  --font-sans: var(--font-instrument), Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-instrument), Arial, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
   --radius-card: 1rem;
+  --animate-gather: gather 900ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+    --background: #f5f7f2;
+    --foreground: #14291f;
+    --card: #ffffff;
+    --primary: #17634a;
+    --primary-foreground: #ffffff;
+    --muted: #53635b;
+    --border: #dbe2d8;
+    --input: #7b8d83;
+    --destructive: #aa3429;
+    --destructive-foreground: #ffffff;
+    --tint: #e4f1e7;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #0e1813;
+      --foreground: #e9f1ea;
+      --card: #15231c;
+      --primary: #8fd6b0;
+      --primary-foreground: #0c2118;
+      --muted: #a4b6ab;
+      --border: #293c32;
+      --input: #6c8377;
+      --destructive: #ff9d8f;
+      --destructive-foreground: #3a0d07;
+      --tint: #1d3528;
+    }
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-ring);
-    outline-offset: 4px;
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  summary,
+  label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  dialog::backdrop {
+    background: rgb(8 20 14 / 0.55);
+  }
+}
+
+@keyframes gather {
+  from {
+    opacity: 0;
+    transform: translateY(-140px) rotate(-24deg);
   }
 }

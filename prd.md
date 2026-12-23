@@ -18,6 +18,7 @@ Crewboard is a community-based collaboration platform that connects people who n
 The platform makes it easy for members of a shared community to turn requests into collaborative projects.
 
 Someone might need:
+
 - A website built for a student organization.
 - A poster designed for an upcoming event.
 - A signup form created for a club.
@@ -55,12 +56,14 @@ Its primary purpose is to facilitate meaningful contributions within trusted com
 Members who need assistance with a particular task or project.
 
 Examples:
+
 - A club president needs a website.
 - A student needs a graphic designer.
 - An event organizer needs someone to build a registration form.
 - A founder needs a developer to collaborate on an MVP.
 
 Primary needs:
+
 - Explain what they need.
 - Find relevant contributors.
 - Review interested members.
@@ -72,12 +75,14 @@ Primary needs:
 Members who want to use their skills, learn, collaborate, or gain experience.
 
 Examples:
+
 - A CS student looking for development projects.
 - A design student looking for creative opportunities.
 - A student interested in joining a startup project.
 - Someone willing to help with an event.
 
 Primary needs:
+
 - Discover interesting requests.
 - Filter opportunities by skills and category.
 - Express interest.
@@ -89,11 +94,13 @@ Primary needs:
 People responsible for managing individual communities.
 
 Examples:
+
 - University organization administrators.
 - Club presidents.
 - Community moderators.
 
 Primary needs:
+
 - Review membership requests.
 - Manage community membership.
 - Maintain community quality.
@@ -122,6 +129,7 @@ Users can participate in multiple communities. Content and opportunities should 
 Users must be able to create accounts and securely access Crewboard.
 
 Requirements:
+
 - Email and password registration.
 - Email verification.
 - Login and logout.
@@ -131,6 +139,7 @@ Requirements:
 - Profile onboarding after registration.
 
 Onboarding should collect:
+
 - Full name.
 - Username.
 - Profile image (optional).
@@ -145,6 +154,7 @@ University email verification may be introduced as a trust mechanism. It should 
 Communities organize members and requests.
 
 Requirements:
+
 - Create a community.
 - Browse available communities.
 - Request to join a community.
@@ -154,6 +164,7 @@ Requirements:
 - Manage community membership.
 
 Community information:
+
 - Name.
 - Description.
 - Logo or image.
@@ -163,6 +174,7 @@ Community information:
 - Membership settings.
 
 Initial membership model:
+
 - Communities can require administrator approval.
 - Users can belong to multiple communities.
 - Only authorized members can access private community content.
@@ -173,12 +185,14 @@ Initial membership model:
 Members must be able to publish requests describing something they need help with.
 
 Required fields:
+
 - Title.
 - Description.
 - Community.
 - Category.
 
 Optional fields:
+
 - Required skills.
 - Deadline.
 - Number of contributors needed.
@@ -187,6 +201,7 @@ Optional fields:
 - Attachments.
 
 Suggested categories:
+
 - Web Development.
 - Software Engineering.
 - Graphic Design.
@@ -198,6 +213,7 @@ Suggested categories:
 - Other.
 
 Request creators should be able to:
+
 - Publish requests.
 - Edit their requests.
 - Delete or archive their requests.
@@ -210,6 +226,7 @@ Request creators should be able to:
 The Discover page is the primary opportunity-discovery experience.
 
 Users should be able to:
+
 - Browse available requests.
 - Search by title and description.
 - Filter by community.
@@ -219,6 +236,7 @@ Users should be able to:
 - Sort by newest or deadline.
 
 Each request card should display:
+
 - Request title.
 - Short description.
 - Community.
@@ -229,6 +247,7 @@ Each request card should display:
 - Current status.
 
 Request statuses:
+
 - Open.
 - In Progress.
 - Completed.
@@ -239,6 +258,7 @@ Request statuses:
 Members should be able to privately express interest in a request.
 
 Requirements:
+
 - Submit an interest application.
 - Include an optional introductory message.
 - View application status.
@@ -246,6 +266,7 @@ Requirements:
 - Prevent duplicate applications.
 
 Application statuses:
+
 - Pending.
 - Accepted.
 - Rejected.
@@ -260,6 +281,7 @@ Expressing interest should not automatically make someone a project participant.
 Once contributors are accepted, they should be able to collaborate around the request.
 
 Initial requirements:
+
 - View accepted contributors.
 - Access task-specific discussion.
 - Send and receive messages.
@@ -275,6 +297,7 @@ Advanced project-management features such as file versioning, kanban boards, and
 Each member should have a profile that communicates their interests and capabilities.
 
 Profile information:
+
 - Name.
 - Username.
 - Profile image.
@@ -338,22 +361,22 @@ Other members should be able to view appropriate public profile information.
 
 ### Suggested routes
 
-| Route | Purpose |
-|---|---|
-| `/` | Landing page |
-| `/login` | Authentication |
-| `/signup` | Registration |
-| `/onboarding` | Profile setup |
-| `/dashboard` | Personalized dashboard |
-| `/discover` | Browse requests |
-| `/tasks/[id]` | Request details |
-| `/tasks/create` | Create request |
-| `/activity` | Personal applications and requests |
-| `/communities` | Community discovery |
-| `/communities/[id]` | Community overview |
-| `/communities/[id]/members` | Community members |
-| `/profile/[username]` | Member profile |
-| `/settings` | Account settings |
+| Route                       | Purpose                            |
+| --------------------------- | ---------------------------------- |
+| `/`                         | Landing page                       |
+| `/login`                    | Authentication                     |
+| `/signup`                   | Registration                       |
+| `/onboarding`               | Profile setup                      |
+| `/dashboard`                | Personalized dashboard             |
+| `/discover`                 | Browse requests                    |
+| `/tasks/[id]`               | Request details                    |
+| `/tasks/create`             | Create request                     |
+| `/activity`                 | Personal applications and requests |
+| `/communities`              | Community discovery                |
+| `/communities/[id]`         | Community overview                 |
+| `/communities/[id]/members` | Community members                  |
+| `/profile/[username]`       | Member profile                     |
+| `/settings`                 | Account settings                   |
 
 ---
 
@@ -382,11 +405,13 @@ The dashboard should prioritize actionable information rather than becoming a ge
 Crewboard should feel like a polished modern collaboration product.
 
 The design should combine:
+
 - The clarity of Linear.
 - The approachability of Notion.
 - The community-oriented experience of modern collaboration platforms.
 
 Avoid:
+
 - Generic dashboard templates.
 - Excessive gradients.
 - Overloaded cards.
@@ -401,6 +426,7 @@ Brand name: Crewboard
 Tagline: Good people. Great things. Together.
 
 The identity should communicate:
+
 - Collaboration.
 - Trust.
 - Creativity.
@@ -412,6 +438,7 @@ Use a restrained, modern visual system with a distinctive primary brand color, n
 ### 8.3 Responsive Design
 
 The application must support:
+
 - Desktop.
 - Tablet.
 - Mobile.
@@ -421,6 +448,7 @@ Desktop should provide the primary experience, with responsive navigation and la
 ### 8.4 Accessibility
 
 Target WCAG 2.2 AA principles:
+
 - Keyboard navigation.
 - Visible focus states.
 - Semantic HTML.
@@ -452,6 +480,7 @@ Target WCAG 2.2 AA principles:
 ### Application architecture
 
 Use:
+
 - Server Components by default.
 - Client Components only where interactivity requires them.
 - Server Actions or Route Handlers for appropriate mutations.
@@ -487,6 +516,7 @@ Maintain referential integrity and enforce authorization through tested database
 ## 10. Security and Privacy
 
 Requirements:
+
 - Secure authentication.
 - Server-side authorization.
 - Row Level Security on application tables.
@@ -542,22 +572,26 @@ These features may be evaluated after validating the core product.
 The product should measure meaningful collaboration rather than superficial engagement.
 
 ### Acquisition
+
 - Registered members.
 - Community growth.
 - Membership acceptance rate.
 
 ### Activation
+
 - Percentage of users who join a community.
 - Percentage of users who publish a request.
 - Percentage of users who express interest.
 
 ### Engagement
+
 - Requests per active community.
 - Applications per request.
 - Active collaborations.
 - Returning weekly users.
 
 ### Core outcome metrics
+
 - Percentage of requests receiving at least one application.
 - Percentage of requests with an accepted contributor.
 - Percentage of requests completed.
@@ -573,6 +607,7 @@ The primary success metric should be:
 ## 13. Development Roadmap
 
 ### Phase 1 — Foundation
+
 - Project configuration.
 - Documentation.
 - Database schema.
@@ -580,6 +615,7 @@ The primary success metric should be:
 - Environment configuration.
 
 ### Phase 2 — Authentication and Profiles
+
 - Supabase authentication.
 - Session management.
 - Protected routes.
@@ -588,6 +624,7 @@ The primary success metric should be:
 - Profile ownership policies.
 
 ### Phase 3 — Communities
+
 - Community creation.
 - Community discovery.
 - Membership requests.
@@ -595,6 +632,7 @@ The primary success metric should be:
 - Community administration.
 
 ### Phase 4 — Requests
+
 - Request creation.
 - Request editing.
 - Request discovery.
@@ -602,18 +640,21 @@ The primary success metric should be:
 - Request detail pages.
 
 ### Phase 5 — Applications
+
 - Expressing interest.
 - Application management.
 - Contributor approval.
 - Participant management.
 
 ### Phase 6 — Collaboration
+
 - Task discussions.
 - Notifications.
 - Activity dashboard.
 - Completion workflows.
 
 ### Phase 7 — Quality and Launch
+
 - Security testing.
 - RLS regression tests.
 - End-to-end tests.
@@ -637,6 +678,7 @@ The following defaults guide initial implementation:
 - No payment processing is included.
 
 Decisions still requiring validation:
+
 - Whether community creation is open or administrator-controlled.
 - Whether university email verification is mandatory for university communities.
 - Community visibility and public discovery rules.

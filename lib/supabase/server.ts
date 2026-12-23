@@ -1,11 +1,27 @@
 import "server-only";
-import { createClient } from "@supabase/supabase-js";
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
 import { supabaseConfig } from "@/lib/env/public";
+import type { Database } from "@/types/database";
 
-// Request-scoped data access. Callers must verify identity before authorizing actions.
-export function createServerClient(accessToken: string) {
+// Cookie-backed client. Every query runs as the signed-in person, under RLS.
+export async function createClient() {
   const config = supabaseConfig();
-  return createClient(config.NEXT_PUBLIC_SUPABASE_URL, config.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
-    accessToken: async () => accessToken,
-  });
+  const store = await cookies();
+  return createServerClient<Database>(
+    config.NEXT_PUBLIC_SUPABASE_URL,
+    config.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    {
+      cookies: {
+        getAll: () => store.getAll(),
+        setAll(items) {
+          try {
+            for (const { name, value, options } of items) store.set(name, value, options);
+          } catch {
+            // Server Components cannot set cookies. proxy.ts refreshes the session instead.
+          }
+        },
+      },
+    },
+  );
 }
