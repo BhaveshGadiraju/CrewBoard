@@ -12,7 +12,7 @@ export default defineConfig({
   use: { baseURL, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /home|layout/ },
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /(home|layout)\.spec\.mjs$/ },
   ],
   webServer: {
     command: "npm run build && npm start -- --hostname 127.0.0.1 --port 3100",
