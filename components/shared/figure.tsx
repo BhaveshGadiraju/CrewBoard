@@ -24,7 +24,8 @@ export function CrewMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+/** `compact` leaves only the symbol on the narrowest phones. Screen readers still get the name. */
+export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn("flex items-center gap-2 font-display text-xl", className)}>
       <svg aria-hidden="true" viewBox="-200 -200 400 400" className="size-8 -rotate-12">
@@ -35,7 +36,7 @@ export function Logo({ className }: { className?: string }) {
           </g>
         ))}
       </svg>
-      Crewboard
+      <span className={cn(compact && "max-[359px]:sr-only")}>Crewboard</span>
     </span>
   );
 }

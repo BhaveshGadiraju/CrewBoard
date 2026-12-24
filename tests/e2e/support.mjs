@@ -9,14 +9,14 @@ const local = localSupabase();
 export async function join(browser, name) {
   const email = `${name.toLowerCase()}-${randomUUID().slice(0, 8)}@e2e.test`;
   const password = randomUUID();
-  const { id } = await local.person(email, password, { p_name: name });
+  const { id, call } = await local.person(email, password, { p_name: name });
   const page = await (await browser.newContext()).newPage();
   await page.goto("/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page).toHaveURL("/dashboard");
-  return { page, id };
+  return { page, id, call };
 }
 
 /** Reads the newest message to an address from the local mail catcher. */

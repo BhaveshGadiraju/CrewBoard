@@ -76,7 +76,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <header className="fixture-header sticky top-0 z-20 flex min-h-16 items-center justify-between gap-2 border-b border-border bg-background px-3 sm:px-8">
             <MobileMenu>{sidebar}</MobileMenu>
             <Link href="/dashboard" className="text-primary lg:hidden">
-              <Logo />
+              <Logo compact />
             </Link>
             <div className="flex items-center lg:ml-auto">
               <LightSwitch className="px-3" />
@@ -91,7 +91,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
                 {unread > 0 && (
                   <span
                     key={unread}
-                    className="min-w-5 rounded-full motion-safe:animate-pop bg-coral px-1.5 text-center text-xs leading-5 font-bold text-ink"
+                    className="min-w-5 rounded-full motion-safe:animate-pop bg-coral px-1.5 text-center text-xs leading-5 font-bold text-ink max-sm:absolute max-sm:top-0 max-sm:right-0"
                   >
                     {unread > 99 ? "99+" : unread}
                     <span className="sr-only"> unread</span>
