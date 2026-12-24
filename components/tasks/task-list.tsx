@@ -1,7 +1,7 @@
 import { CircleCheckBig, Clock } from "lucide-react";
 import { Row } from "@/components/motion/page";
 import { RoomLink, RoomSign } from "@/components/motion/room";
-import { Status, Tag } from "@/components/shared/bits";
+import { Go, Status, Tag } from "@/components/shared/bits";
 import { Avatar, CrewSlots } from "@/components/shared/figure";
 import { SaveButton } from "@/components/tasks/save-button";
 import type { TaskSummary } from "@/lib/data";
@@ -11,10 +11,7 @@ import { cn } from "@/lib/utils";
 
 function TaskRow({ task }: { task: TaskSummary }) {
   return (
-    <li
-      data-request={task.id}
-      className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-spring motion-safe:hover:-translate-y-1 motion-safe:hover:-rotate-[0.35deg]"
-    >
+    <li data-request={task.id} className="doorstep">
       <RoomSign id={task.id} category={task.category} className="relative flex gap-4 sm:p-6">
         <Avatar id={task.owner_id} className="max-sm:hidden" />
         <div className="grid min-w-0 flex-1 gap-2">
@@ -40,7 +37,7 @@ function TaskRow({ task }: { task: TaskSummary }) {
               ))}
             </p>
           )}
-          <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-muted">
+          <div className="mt-1 flex min-h-9 flex-wrap items-center gap-x-5 gap-y-2 pr-12 text-sm font-medium text-muted">
             {task.status === "open" ? (
               <span
                 className={cn(
@@ -63,6 +60,7 @@ function TaskRow({ task }: { task: TaskSummary }) {
             )}
           </div>
         </div>
+        <Go className="absolute right-5 bottom-5 sm:bottom-6" />
         <div className="absolute top-3 right-3 z-10 max-w-60">
           <SaveButton id={task.id} title={task.title} saved={task.saved} />
         </div>

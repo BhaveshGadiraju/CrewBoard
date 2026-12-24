@@ -65,7 +65,7 @@ export default async function Inbox() {
                           ? `/tasks/${item.task.id}`
                           : `/communities/${item.community?.slug}`
                       }
-                      className="font-semibold underline underline-offset-4"
+                      className="link"
                     >
                       {item.task?.title ?? item.community?.name}
                     </Link>

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useRef, useTransition, type ReactNode } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, KINDS } from "@/lib/options";
 import type { ExploreParams } from "@/lib/validations";
@@ -30,7 +30,7 @@ function Filter({
         id={id}
         name={name}
         defaultValue={value ?? ""}
-        className="min-h-11 w-full rounded-xl border-2 border-input/70 bg-card px-3"
+        className="min-h-11 w-full rounded-xl border-2 border-input bg-card px-3 font-medium transition-colors duration-150 hover:border-primary hover:bg-tint"
       >
         {children}
       </select>
@@ -87,18 +87,22 @@ export function Filters({
             placeholder="Search requests"
             maxLength={100}
             defaultValue={current.q}
-            className="min-h-12 w-full rounded-xl border-2 border-input/70 bg-card pr-3 pl-11 focus:border-primary"
+            className="min-h-12 w-full rounded-xl border-2 border-input/70 bg-card pr-3 pl-11 hover:border-primary focus:border-primary"
           />
         </div>
         <Button type="submit" className="min-h-12" disabled={pending}>
           Search
         </Button>
       </div>
-      <details open={active > 0} className="group rounded-card bg-card">
-        <summary className="flex min-h-11 items-center gap-2 px-4 font-semibold select-none">
+      <details open={active > 0} className="group rounded-card border-2 border-input bg-card">
+        <summary className="nav-item flex min-h-11 items-center gap-2 rounded-2xl px-4 font-semibold select-none">
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           Filter and sort
           {active > 0 && <span className="font-normal text-muted">({active} on)</span>}
+          <ChevronDown
+            aria-hidden="true"
+            className="ml-auto size-5 group-open:rotate-180 motion-safe:transition-transform"
+          />
         </summary>
         <div className="grid gap-4 border-t border-border p-4 sm:grid-cols-2 lg:grid-cols-4">
           <Filter name="community" label="Community" value={current.community}>

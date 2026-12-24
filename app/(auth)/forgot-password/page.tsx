@@ -17,11 +17,7 @@ export default function ForgotPassword() {
         <TextField name="email" label="Email" type="email" autoComplete="email" />
         <SubmitButton>Send reset link</SubmitButton>
       </ActionForm>
-      <Link
-        href="/login"
-        transitionTypes={["back-door"]}
-        className="font-semibold text-primary underline underline-offset-4"
-      >
+      <Link href="/login" transitionTypes={["back-door"]} className="link">
         Back to log in
       </Link>
     </Page>

@@ -87,7 +87,7 @@ export default function Home() {
               </h2>
               <ButtonLink
                 href="/signup"
-                className="min-h-12 bg-ink px-6 text-base text-cream hover:bg-ink/85"
+                className="min-h-12 bg-ink px-6 text-base text-cream hover:bg-primary hover:text-primary-foreground"
               >
                 Create your account
               </ButtonLink>
@@ -96,11 +96,8 @@ export default function Home() {
         </main>
         <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-8 sm:px-10">
           <Logo className="text-primary" />
-          <Link
-            href="/login"
-            className="flex min-h-11 items-center text-muted hover:text-foreground"
-          >
-            Log in
+          <Link href="/login" className="flex min-h-11 items-center">
+            <span className="link">Log in</span>
           </Link>
         </footer>
         <Fireflies />

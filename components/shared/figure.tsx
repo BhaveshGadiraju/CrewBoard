@@ -28,7 +28,11 @@ export function CrewMark({ className }: { className?: string }) {
 export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
   return (
     <span className={cn("flex items-center gap-2 font-display text-xl", className)}>
-      <svg aria-hidden="true" viewBox="-200 -200 400 400" className="size-8 -rotate-12">
+      <svg
+        aria-hidden="true"
+        viewBox="-200 -200 400 400"
+        className="size-8 -rotate-12 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-spring [a:hover_&]:rotate-78"
+      >
         {["#ff6a4d", "#f5b700", "#2f7de1", "#2fa85a"].map((color, i) => (
           <g key={color} fill={color} transform={`rotate(${90 * i})`}>
             <circle {...HEAD} />

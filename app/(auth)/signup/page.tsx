@@ -26,11 +26,7 @@ export default function SignUp() {
       </ActionForm>
       <p className="text-muted">
         Already have an account?{" "}
-        <Link
-          href="/login"
-          transitionTypes={["back-door"]}
-          className="font-semibold text-primary underline underline-offset-4"
-        >
+        <Link href="/login" transitionTypes={["back-door"]} className="link">
           Log in
         </Link>
       </p>

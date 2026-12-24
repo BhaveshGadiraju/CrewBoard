@@ -95,10 +95,7 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
                   <Card className="flex flex-wrap items-center gap-4">
                     <Avatar id={row.profile_id} />
                     <div className="min-w-0 flex-1 basis-48">
-                      <Link
-                        href={`/profile/${row.profile_id}`}
-                        className="font-semibold wrap-anywhere hover:underline"
-                      >
+                      <Link href={`/profile/${row.profile_id}`} className="link wrap-anywhere">
                         {row.person.name}
                       </Link>
                       {row.person.headline && (
@@ -136,10 +133,7 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
             {reports.map((report) => (
               <li key={report.id}>
                 <Card className="grid gap-3">
-                  <Link
-                    href={`/tasks/${report.task.id}`}
-                    className="text-lg font-semibold underline wrap-anywhere"
-                  >
+                  <Link href={`/tasks/${report.task.id}`} className="link text-lg wrap-anywhere">
                     {report.task.title}
                   </Link>
                   <p className="whitespace-pre-line wrap-anywhere">{report.reason}</p>
@@ -174,10 +168,7 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
         title="Open requests"
         action={
           items.length ? (
-            <Link
-              href={`/explore?community=${community.id}`}
-              className="font-semibold text-primary underline underline-offset-4"
-            >
+            <Link href={`/explore?community=${community.id}`} className="link">
               Explore all
             </Link>
           ) : undefined
@@ -199,10 +190,7 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
               <li className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
                 <Avatar id={row.profile_id} />
                 <div className="min-w-0 flex-1 basis-48">
-                  <Link
-                    href={`/profile/${row.profile_id}`}
-                    className="font-semibold wrap-anywhere hover:underline"
-                  >
+                  <Link href={`/profile/${row.profile_id}`} className="link wrap-anywhere">
                     {row.person.name}
                   </Link>
                   <p className="text-sm text-muted wrap-anywhere">
@@ -251,8 +239,8 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
         </ul>
         {isAdmin && suspended.length > 0 && (
           <details>
-            <summary className="min-h-11 content-center font-semibold">
-              Suspended ({suspended.length})
+            <summary className="min-h-11 content-center">
+              <span className="link">Suspended ({suspended.length})</span>
             </summary>
             <ul className="grid gap-2">
               {suspended.map((row) => (

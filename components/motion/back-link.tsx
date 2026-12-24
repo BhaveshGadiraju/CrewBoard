@@ -34,7 +34,7 @@ export function BackLink() {
     <Link
       href={href}
       transitionTypes={["walk-out"]}
-      className="group flex min-h-11 items-center gap-2 justify-self-start font-bold text-primary"
+      className="group nav-item -ml-3 flex min-h-11 items-center gap-2 justify-self-start rounded-xl px-3 font-bold text-primary"
     >
       <ArrowLeft
         aria-hidden="true"

@@ -4,16 +4,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const button = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold whitespace-nowrap disabled:pointer-events-none disabled:opacity-50 motion-safe:transition-[background-color,scale,translate] motion-safe:duration-200 motion-safe:ease-spring motion-safe:active:scale-94 motion-safe:active:duration-75",
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold whitespace-nowrap disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         primary:
-          "bg-action text-action-foreground hover:bg-action/85 motion-safe:hover:-translate-y-0.5",
-        secondary: "border border-input/60 bg-card hover:bg-tint",
-        ghost: "hover:bg-foreground/10",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/85",
-        paper: "bg-cream text-ink hover:bg-cream/85 motion-safe:hover:-translate-y-0.5",
+          "press bg-action text-action-foreground [--ledge:color-mix(in_oklab,var(--action),black_35%)] hover:bg-action-hover",
+        secondary:
+          "press border-2 border-input bg-card hover:border-primary hover:bg-primary hover:text-primary-foreground",
+        ghost:
+          "bg-foreground/8 transition-colors duration-150 hover:bg-primary hover:text-primary-foreground active:bg-primary active:text-primary-foreground",
+        destructive:
+          "press bg-destructive text-destructive-foreground [--ledge:color-mix(in_oklab,var(--destructive),black_35%)]",
+        paper: "press bg-cream text-ink hover:bg-ink hover:text-cream",
       },
     },
     defaultVariants: { variant: "primary" },

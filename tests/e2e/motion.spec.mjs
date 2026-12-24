@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { expectAccessible, expectMove, join, moves, watch } from "./support.mjs";
+import { expectAccessible, expectMove, expectStandsOut, join, moves, watch } from "./support.mjs";
 
 async function community(page) {
   await page.goto("/communities/new");
@@ -65,4 +65,62 @@ test("nothing moves for people who prefer less motion", async ({ browser }) => {
   await page.getByRole("button", { name: "Switch the lights" }).click();
   await expectAccessible(page);
   expect((await moves(page)).filter((name) => !name.startsWith("-ua-"))).toEqual([]);
+});
+
+test("whatever you point at stands out, in both themes and without motion", async ({ browser }) => {
+  const { page } = await join(browser, "Kit");
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+  await community(page);
+  await page.getByRole("main").getByRole("link", { name: "Print club" }).click();
+  const menu = page.getByRole("navigation", { name: "Main" });
+  for (const theme of ["light", "dark"]) {
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    await expectStandsOut(page, page.getByRole("link", { name: "Kit", exact: true }));
+    await expectStandsOut(page, page.locator("[data-request]").first());
+    await expectStandsOut(page, page.getByRole("button", { name: "Copy invite link" }));
+    await expectStandsOut(page, page.getByRole("button", { name: "Log out" }));
+    await expectStandsOut(page, menu.getByRole("link", { name: "Explore" }));
+    if (theme === "light") await page.getByRole("button", { name: "Switch the lights" }).click();
+  }
+});
+
+test("a click still counts while a transition is taking its picture", async ({ browser }) => {
+  const { page } = await join(browser, "Una");
+  // Stretch that instant from a few milliseconds to half a second.
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (options) =>
+      start({
+        ...options,
+        update: async () => {
+          window.picture = true;
+          await new Promise((done) => setTimeout(done, 500));
+          window.picture = false;
+          return options.update();
+        },
+      });
+  });
+  await page.goto("/dashboard");
+  const clickDuring = (name) =>
+    page.evaluate(async (label) => {
+      window.stayed = true;
+      const find = (text) =>
+        [...document.querySelectorAll("nav[aria-label=Main] a, header button")].find(
+          (element) => (element.ariaLabel ?? element.textContent) === text,
+        );
+      window.picture = false;
+      find("Explore").click();
+      while (!window.picture) await new Promise((done) => setTimeout(done, 5));
+      find(label).click();
+    }, name);
+
+  await clickDuring("Communities");
+  await expect(page).toHaveURL("/communities");
+  await expect(page.getByRole("heading", { name: "Communities", level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => window.stayed)).toBe(true);
+
+  const root = page.locator("html");
+  const before = await root.getAttribute("data-theme");
+  await clickDuring("Switch the lights");
+  await expect(root).not.toHaveAttribute("data-theme", before ?? "");
 });

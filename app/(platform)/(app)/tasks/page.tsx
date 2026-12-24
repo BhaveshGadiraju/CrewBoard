@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { Empty, PageHeader, Status } from "@/components/shared/bits";
+import { Empty, Go, PageHeader, Status } from "@/components/shared/bits";
 import { ButtonLink } from "@/components/ui/button";
 import { getMyWork, requireProfile } from "@/lib/data";
 import type { TASK_STATUS } from "@/lib/options";
@@ -69,7 +69,7 @@ export default async function MyTasks({ searchParams }: PageProps<"/tasks">) {
     <Page>
       <PageHeader title="My tasks" />
       <div className="grid gap-5">
-        <nav aria-label="My tasks" className="flex gap-1 overflow-x-auto border-b border-border">
+        <nav aria-label="My tasks" className="-mx-1 flex gap-2 overflow-x-auto p-1">
           {Object.entries(TABS).map(([key, label], i, all) => (
             <Link
               key={key}
@@ -79,10 +79,10 @@ export default async function MyTasks({ searchParams }: PageProps<"/tasks">) {
               ]}
               aria-current={key === tab ? "page" : undefined}
               className={cn(
-                "flex min-h-11 items-center border-b-2 px-3 -outline-offset-3",
+                "flex min-h-11 items-center rounded-xl border-2 px-4 font-semibold whitespace-nowrap -outline-offset-3",
                 key === tab
-                  ? "border-primary font-semibold text-primary"
-                  : "border-transparent text-muted hover:text-foreground",
+                  ? "border-ink bg-sun text-ink"
+                  : "border-input bg-card transition-colors duration-150 hover:border-primary hover:bg-primary hover:text-primary-foreground",
               )}
             >
               {label}
@@ -100,7 +100,7 @@ export default async function MyTasks({ searchParams }: PageProps<"/tasks">) {
               <ul className="grid gap-3">
                 {rows.map(({ task, note }) => (
                   <Row key={task.id}>
-                    <li className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-spring motion-safe:hover:-translate-y-1">
+                    <li className="doorstep">
                       <RoomSign id={task.id} category={task.category} className="p-0 sm:p-0">
                         <RoomLink
                           id={task.id}
@@ -124,6 +124,7 @@ export default async function MyTasks({ searchParams }: PageProps<"/tasks">) {
                             </span>
                           )}
                           <Status status={task.status} />
+                          <Go className="ml-auto" />
                         </RoomLink>
                       </RoomSign>
                     </li>

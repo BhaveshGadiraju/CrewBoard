@@ -50,8 +50,8 @@ export function NavLinks() {
               transitionTypes={ride(floor, i)}
               aria-current={i === floor ? "page" : undefined}
               className={cn(
-                "group flex min-h-11 items-center gap-3 rounded-xl px-3 font-semibold motion-safe:transition-colors",
-                i === floor ? "text-ink" : "hover:bg-foreground/8",
+                "group flex min-h-11 items-center gap-3 rounded-xl px-3 font-semibold",
+                i === floor ? "text-ink" : "nav-item",
               )}
             >
               <Icon
@@ -92,7 +92,7 @@ export function Dock() {
               aria-current={i === floor ? "page" : undefined}
               className={cn(
                 "grid min-h-13 place-items-center content-center gap-0.5 rounded-xl text-[0.6875rem] font-semibold motion-safe:transition-transform motion-safe:active:scale-90",
-                i === floor && "text-ink",
+                i === floor ? "text-ink" : "nav-item",
               )}
             >
               <Icon aria-hidden="true" className="size-5" />

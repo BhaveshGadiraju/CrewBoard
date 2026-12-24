@@ -206,6 +206,7 @@ export async function createHouse(host: HTMLElement, options: HouseOptions, sign
       lit,
       on: still && lit ? 1 : 0,
       energy: 0,
+      hush: 0,
     };
   };
   const rooms: ReturnType<typeof buildRoom>[] = [];
@@ -610,7 +611,10 @@ export async function createHouse(host: HTMLElement, options: HouseOptions, sign
       if (changed) wake();
     }
   }
-  const onLeave = () => options.onHover((hovered = null), 0, 0);
+  const onLeave = () => {
+    options.onHover((hovered = null), 0, 0);
+    wake();
+  };
   const onClick = (event: MouseEvent) => options.onPick(pickAt(event.clientX, event.clientY));
   window.addEventListener("pointermove", onMove, { passive: true });
   canvas.addEventListener("pointerleave", onLeave);
@@ -678,10 +682,15 @@ export async function createHouse(host: HTMLElement, options: HouseOptions, sign
     for (const [i, room] of rooms.entries()) {
       const hot = room === focus || (hovered && "room" in hovered && hovered.room === room.name);
       room.on = damp(room.on, room.lit ? 1 : 0, 5, dt);
+      // The room someone points at slides out like a drawer while the others dim.
+      const out = hot && room.lit && !focus ? 0.7 : 0;
+      const quiet = !hot && !focus && hovered && "room" in hovered ? 0.5 : 0;
+      room.hush = damp(room.hush, quiet, 9, dt);
+      room.group.position.z = damp(room.group.position.z, out, 9, dt);
       room.energy *= Math.exp(-dt * 2.4);
-      room.shade.opacity = 0.62 * (1 - room.on);
-      room.dark.visible = room.on < 0.99;
-      room.light.intensity = room.on * (hot ? mix(3.4, 5.4, dusky) : mix(1, 2.3, dusky));
+      room.shade.opacity = Math.max(0.62 * (1 - room.on), room.hush);
+      room.dark.visible = room.on < 0.99 || room.hush > 0.01;
+      room.light.intensity = room.on * (hot ? mix(4.2, 6.4, dusky) : mix(1, 2.3, dusky));
       room.bulb.color.copy(OFF).lerp(shade.set(ROOMS[room.name].light), room.on);
       room.lamp.rotation.z =
         Math.sin(time * 4) * room.energy * 0.5 + Math.sin(time * 0.8 + i) * 0.03;

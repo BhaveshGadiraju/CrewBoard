@@ -62,10 +62,7 @@ function PersonLine({
       </ViewTransition>
       <div className="min-w-0">
         {person ? (
-          <Link
-            href={`/profile/${person.id}`}
-            className="font-semibold wrap-anywhere hover:underline"
-          >
+          <Link href={`/profile/${person.id}`} className="link wrap-anywhere">
             {person.name}
           </Link>
         ) : (
@@ -125,10 +122,7 @@ export default async function TaskPage({ params }: PageProps<"/tasks/[id]">) {
               <Status status={task.status} />
               <span>
                 {KINDS[task.kind]} in{" "}
-                <Link
-                  href={`/communities/${task.community.slug}`}
-                  className="font-semibold text-foreground underline"
-                >
+                <Link href={`/communities/${task.community.slug}`} className="link">
                   {task.community.name}
                 </Link>
               </span>
@@ -311,7 +305,7 @@ export default async function TaskPage({ params }: PageProps<"/tasks/[id]">) {
                   <TextArea name="body" label="Message the team" rows={3} maxLength={2000} />
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     {isOwner ? (
-                      <label className="flex min-h-11 items-center gap-2">
+                      <label className="nav-item -ml-2 flex min-h-11 items-center gap-2 rounded-xl px-2">
                         <input type="checkbox" name="update" className="size-5 accent-primary" />
                         Highlight as an update
                       </label>
@@ -464,8 +458,8 @@ export default async function TaskPage({ params }: PageProps<"/tasks/[id]">) {
 
           {!isOwner && (
             <details className="px-1 text-sm">
-              <summary className="min-h-11 content-center text-muted hover:text-foreground">
-                Report this request
+              <summary className="min-h-11 content-center">
+                <span className="link">Report this request</span>
               </summary>
               <ActionForm action={reportTask} className="mt-2 gap-3">
                 <input type="hidden" name="taskId" value={task.id} />

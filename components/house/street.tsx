@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { HouseView } from "@/components/house/house";
+import { HouseLabel, type Pointing } from "@/components/house/label";
 import type { House, Pick } from "@/components/house/scene";
 import { rememberRoom } from "@/components/motion/room";
 import type { RoomName } from "@/lib/rooms";
@@ -13,7 +14,7 @@ export type Tenant = { room: RoomName; id: string; title: string; category: stri
 export function Street({ tenants }: { tenants: Tenant[] }) {
   const router = useRouter();
   const [inside, setInside] = useState<RoomName | null>(null);
-  const [label, setLabel] = useState<{ tenant: Tenant; x: number; y: number } | null>(null);
+  const [label, setLabel] = useState<Pointing | null>(null);
   const house = useRef<House | null>(null);
   const leaving = useRef(0);
   const find = (pick: Pick) =>
@@ -60,23 +61,15 @@ export function Street({ tenants }: { tenants: Tenant[] }) {
         onPick={onPick}
         onReady={(built) => (house.current = built)}
         onHover={(pick, x, y) => {
+          if (pick && "attic" in pick)
+            return setLabel({ title: "Need a hand?", action: "Ask for help", x, y });
           const tenant = find(pick);
-          setLabel(tenant ? { tenant, x, y } : null);
+          setLabel(
+            tenant ? { title: tenant.title, by: tenant.by, action: "Open request", x, y } : null,
+          );
         }}
       />
-      {label && (
-        <div
-          className="pointer-events-none absolute z-10 w-56 rounded-xl bg-white p-3 text-ink shadow-lg"
-          style={{
-            top: label.y,
-            left: `clamp(0.5rem, ${label.x - 112}px, calc(100% - 14.5rem))`,
-            transform: `translateY(${label.y > 150 ? "calc(-100% - 18px)" : "22px"})`,
-          }}
-        >
-          <p className="leading-snug font-bold wrap-anywhere">{label.tenant.title}</p>
-          <p className="mt-0.5 text-sm">{label.tenant.by}</p>
-        </div>
-      )}
+      {label && <HouseLabel {...label} />}
     </div>
   );
 }

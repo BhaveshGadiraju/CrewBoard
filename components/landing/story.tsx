@@ -118,7 +118,7 @@ export function Story() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-      <div role="tablist" aria-label="Follow one request" className="grid content-start">
+      <div role="tablist" aria-label="Follow one request" className="grid content-start gap-2">
         {STEPS.map(({ name, line }, i) => (
           <button
             key={name}
@@ -134,8 +134,10 @@ export function Story() {
             onClick={() => startTransition(() => setStep(i))}
             onKeyDown={onKeyDown}
             className={cn(
-              "border-t border-border py-5 text-left motion-safe:transition-colors",
-              i === step ? "text-foreground" : "text-muted hover:text-foreground",
+              "rounded-card border-2 p-5 text-left",
+              i === step
+                ? "border-primary bg-card text-foreground"
+                : "nav-item border-input/60 text-muted hover:border-primary hover:text-foreground",
             )}
           >
             <span className="flex items-center gap-3 font-display text-2xl">

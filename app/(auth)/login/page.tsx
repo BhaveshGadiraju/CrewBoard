@@ -38,21 +38,13 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         <SubmitButton>Log in</SubmitButton>
       </ActionForm>
       <p className="text-muted">
-        <Link
-          href="/forgot-password"
-          transitionTypes={["next-door"]}
-          className="font-semibold text-primary underline underline-offset-4"
-        >
+        <Link href="/forgot-password" transitionTypes={["next-door"]} className="link">
           Forgot your password?
         </Link>
       </p>
       <p className="text-muted">
         New here?{" "}
-        <Link
-          href="/signup"
-          transitionTypes={["next-door"]}
-          className="font-semibold text-primary underline underline-offset-4"
-        >
+        <Link href="/signup" transitionTypes={["next-door"]} className="link">
           Create an account
         </Link>
       </p>

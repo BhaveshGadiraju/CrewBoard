@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CircleCheck, CircleDashed, CircleDot, CircleX } from "lucide-react";
+import { ArrowRight, CircleCheck, CircleDashed, CircleDot, CircleX } from "lucide-react";
 import { TASK_STATUS } from "@/lib/options";
 import { cn } from "@/lib/utils";
 
@@ -87,6 +87,15 @@ export function Status({ status }: { status: keyof typeof TASK_STATUS }) {
     >
       <Icon aria-hidden="true" className="size-4" />
       {TASK_STATUS[status]}
+    </span>
+  );
+}
+
+/** Marks something that opens a page. It fills in when that is pointed at. */
+export function Go({ className }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={cn("go", className)}>
+      <ArrowRight className="size-4.5" strokeWidth={2.5} />
     </span>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caprasimo, Figtree } from "next/font/google";
 import type { ReactNode } from "react";
+import { EveryClick } from "@/components/motion/every-click";
 import "./globals.css";
 
 const display = Caprasimo({ weight: "400", subsets: ["latin"], variable: "--font-caprasimo" });
@@ -36,7 +37,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: lights }} />
       </head>
-      <body className="bg-background font-sans text-foreground antialiased">{children}</body>
+      <body className="bg-background font-sans text-foreground antialiased">
+        <EveryClick>{children}</EveryClick>
+      </body>
     </html>
   );
 }

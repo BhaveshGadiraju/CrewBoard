@@ -46,7 +46,22 @@ Moving through the app should feel like moving through the house, so each transi
 | lights-on            | content brightens where the flickering placeholders were | loading, and the default                    |
 | lights               | a circle spreads from the switch                         | changing between light and dark             |
 
-Keep each under 800ms and never delay a click for one. Text that is waiting to move must stay readable, so scroll reveals, rows and messages move without fading. Loading screens have a heading too. A name must be unique on the page. The browser's own Back button does not animate, so pages opened from a list also have a Back link. The mouse trail and confetti are canvas drawings that ignore clicks. All of this is off with reduced motion.
+Keep each under 800ms and never delay a click for one. Text that is waiting to move must stay readable, so scroll reveals, rows and messages move without fading. Loading screens have a heading too. A name must be unique on the page. The browser's own Back button does not animate, so pages opened from a list also have a Back link. React ignores clicks for the instant a transition takes its picture, so `EveryClick` in the root layout delivers those again. The mouse trail and confetti are canvas drawings that ignore clicks. All of this is off with reduced motion.
+
+## Things you can click
+
+Someone should be able to tell what is clickable before they point at it, and be in no doubt once they do. Use these classes from app/globals.css, and never give their look to something that can't be clicked.
+
+| What                        | At rest                             | Pointed at                                     | How                     |
+| --------------------------- | ----------------------------------- | ---------------------------------------------- | ----------------------- |
+| Button                      | filled or outlined, on a ledge      | rises, with a thick outline and a new fill     | Button (`press`)        |
+| Utility button              | a soft filled shape                 | fills with the primary color                   | Button, `ghost`         |
+| Card that opens a page      | on a ledge, with a round arrow      | rises, with a thick outline and a filled arrow | `doorstep` and `Go`     |
+| Link in text, person's name | bold primary with a thick underline | fills with the primary color                   | `link`                  |
+| Menu item, disclosure       | bold, in the menu                   | tinted, with a primary outline                 | `nav-item`              |
+| Room in the 3D house        | lit                                 | slides out while the others dim, with a label  | HouseView, `HouseLabel` |
+
+The change is always a fill or outline as well as movement, so it still works with reduced motion. Plain cards, signs and tags stay flat.
 
 ## Patterns
 
@@ -68,4 +83,4 @@ Public routes are /, /login, /signup and /forgot-password. New accounts go throu
 | Task details, create and edit | /tasks/[id], /tasks/new, /tasks/[id]/edit                |
 | Inbox                         | /notifications                                           |
 
-At 1024px and above use a left sidebar with the five main destinations and links to each community. Keep notifications in the header. Below 1024px use a compact header, a bar with the five destinations at the bottom, and a labelled menu with Escape dismissal and focus return for the rest. Filters sit in a disclosure and live in the URL. On a request, put the person's next step first on small screens. Test at 320px and 200% zoom. Mark current links with aria-current. Use 150ms color transitions on hover, 3px offset focus outlines, text contrast of at least 4.5:1 and reduced-motion alternatives.
+At 1024px and above use a left sidebar with the five main destinations and links to each community. Keep notifications in the header. Below 1024px use a compact header, a bar with the five destinations at the bottom, and a labelled menu with Escape dismissal and focus return for the rest. Filters sit in a disclosure and live in the URL. On a request, put the person's next step first on small screens. Test at 320px and 200% zoom. Mark current links with aria-current. Use color transitions of 150ms or less on hover, 3px offset focus outlines, text contrast of at least 4.5:1 and reduced-motion alternatives.

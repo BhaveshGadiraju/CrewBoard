@@ -51,3 +51,20 @@ export const watch = (page) =>
 export const moves = (page) => page.evaluate(() => window.moves);
 export const expectMove = (page, name) =>
   expect.poll(async () => (await moves(page)).join(" ")).toContain(name);
+
+/** Pointing at something changes its fill or outline, and its text stays readable. */
+export async function expectStandsOut(page, target) {
+  const look = () =>
+    target.evaluate((element) => {
+      const { backgroundColor, boxShadow } = getComputedStyle(element);
+      return `${backgroundColor} ${boxShadow}`;
+    });
+  await page.mouse.move(0, 0);
+  const before = await look();
+  await target.hover();
+  await expect.poll(look).not.toBe(before);
+  await target.evaluate((element) =>
+    Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+  );
+  await expectAccessible(page);
+}

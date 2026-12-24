@@ -58,7 +58,7 @@ export default async function ProfilePage({ params }: PageProps<"/profile/[id]">
                     <Link
                       transitionTypes={["walk-in"]}
                       href={`/tasks/${item.id}`}
-                      className="text-lg font-semibold wrap-anywhere hover:underline"
+                      className="link text-lg wrap-anywhere"
                     >
                       {item.title}
                     </Link>
@@ -94,10 +94,7 @@ export default async function ProfilePage({ params }: PageProps<"/profile/[id]">
               <ul className="grid gap-2">
                 {communities.map((community) => (
                   <li key={community.slug}>
-                    <Link
-                      href={`/communities/${community.slug}`}
-                      className="wrap-anywhere hover:underline"
-                    >
+                    <Link href={`/communities/${community.slug}`} className="link wrap-anywhere">
                       {community.name}
                     </Link>
                   </li>
@@ -114,7 +111,7 @@ export default async function ProfilePage({ params }: PageProps<"/profile/[id]">
                       href={url}
                       rel="noopener noreferrer nofollow"
                       target="_blank"
-                      className="inline-flex items-start gap-2 text-primary underline underline-offset-4 wrap-anywhere"
+                      className="link inline-flex items-start gap-2 wrap-anywhere"
                     >
                       {url.replace("https://", "")}
                       <ExternalLink aria-hidden="true" className="mt-1 size-4 shrink-0" />

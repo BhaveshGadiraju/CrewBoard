@@ -86,6 +86,8 @@ export function ActionForm({
   const fields = result?.ok === false ? (result.fields ?? {}) : {};
   return (
     <form
+      // Only matters if this is sent before the page is ready: keeps what was typed out of the URL.
+      method="post"
       noValidate
       className={cn("grid gap-5", className)}
       onSubmit={(event) => {
@@ -133,7 +135,7 @@ export function SubmitButton({
 }
 
 const control =
-  "w-full rounded-xl border-2 border-input/70 bg-card px-3 py-2.5 text-base text-foreground motion-safe:transition-[border-color,box-shadow] focus:border-primary focus:shadow-[0_0_0_4px_var(--tint)] aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive";
+  "w-full rounded-xl border-2 border-input/70 bg-card px-3 py-2.5 text-base text-foreground motion-safe:transition-[border-color,box-shadow] hover:border-primary focus:border-primary focus:shadow-[0_0_0_4px_var(--tint)] aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive";
 
 function useField(name: string, hint?: string) {
   const id = useId();
@@ -320,7 +322,7 @@ export function SkillPicker({
           <label
             key={option.id}
             hidden={!option.name.includes(needle) && !chosen.has(option.id)}
-            className="flex min-h-9 items-center gap-1.5 rounded-full border border-input/60 bg-card px-3 text-sm select-none has-checked:border-ink has-checked:bg-sun has-checked:font-semibold has-checked:text-ink motion-safe:transition-[background-color,scale] motion-safe:duration-200 motion-safe:ease-spring motion-safe:active:scale-90 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring [&[hidden]]:hidden"
+            className="flex min-h-9 items-center gap-1.5 rounded-full border-2 border-input bg-card px-3 text-sm font-medium select-none hover:border-primary hover:bg-tint has-checked:border-ink has-checked:bg-sun has-checked:font-semibold has-checked:text-ink motion-safe:transition-[background-color,scale] motion-safe:duration-200 motion-safe:ease-spring motion-safe:active:scale-90 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring [&[hidden]]:hidden"
           >
             <input
               type="checkbox"

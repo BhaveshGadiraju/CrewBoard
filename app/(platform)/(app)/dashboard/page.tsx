@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Empty, PageHeader, Section, Status } from "@/components/shared/bits";
+import { Empty, Go, PageHeader, Section, Status } from "@/components/shared/bits";
 import { TaskList } from "@/components/tasks/task-list";
 import { ButtonLink } from "@/components/ui/button";
 import {
@@ -96,20 +95,20 @@ export default async function Dashboard() {
       </PageHeader>
 
       {todo.length > 0 && (
-        <ul className="overflow-hidden rounded-card bg-night text-cream [--ring:var(--color-sun)] dark:bg-ink">
+        <ul className="overflow-hidden rounded-card bg-night text-cream shadow-[0_5px_0_var(--ledge)] [--ring:var(--color-sun)] dark:bg-ink">
           {todo.map((item) => (
             <li key={item.href} className="border-cream/15 not-first:border-t">
               <Link
                 href={item.href}
-                className="group flex items-center gap-4 p-5 -outline-offset-3 hover:bg-cream/8"
+                className="group flex items-center gap-4 p-5 -outline-offset-3 transition-colors duration-150 hover:bg-sun hover:text-ink"
               >
                 <span className="min-w-0 flex-1 wrap-anywhere">
-                  {item.text} <strong className="text-sun">{item.subject}</strong>
+                  {item.text}{" "}
+                  <strong className="text-sun underline decoration-2 underline-offset-4 group-hover:text-ink">
+                    {item.subject}
+                  </strong>
                 </span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1.5"
-                />
+                <Go />
               </Link>
             </li>
           ))}
@@ -125,16 +124,17 @@ export default async function Dashboard() {
                   id={task.id}
                   title={task.title}
                   category={task.category}
-                  className="block h-full rounded-card motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-spring motion-safe:hover:-translate-y-1"
+                  className="doorstep block h-full"
                 >
                   <RoomSign
                     id={task.id}
                     category={task.category}
-                    className="grid h-full content-start gap-2"
+                    className="relative grid h-full content-start gap-2 pr-16 sm:pr-20"
                   >
                     <Status status={task.status} />
                     <span className="font-display text-xl wrap-anywhere">{task.title}</span>
                     <span className="text-sm text-muted">{task.community.name}</span>
+                    <Go className="absolute right-5 bottom-5" />
                   </RoomSign>
                 </RoomLink>
               </li>
@@ -153,10 +153,7 @@ export default async function Dashboard() {
         <Section
           title="New in your communities"
           action={
-            <Link
-              href="/explore"
-              className="font-semibold text-primary underline underline-offset-4"
-            >
+            <Link href="/explore" className="link">
               Explore all
             </Link>
           }

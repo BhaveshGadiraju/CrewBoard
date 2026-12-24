@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Bell, LogOut, Plus } from "lucide-react";
+import { Bell, ChevronRight, LogOut, Plus } from "lucide-react";
 import { signOut } from "@/app/actions/auth";
 import { Dock, ListMemory, MobileMenu, NavLinks } from "@/components/layout/nav";
 import { Fireflies } from "@/components/motion/fireflies";
@@ -30,9 +30,10 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
               <li key={community.id}>
                 <Link
                   href={`/communities/${community.slug}`}
-                  className="flex min-h-11 items-center rounded-lg px-3 wrap-anywhere hover:bg-foreground/5"
+                  className="nav-item flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 font-medium"
                 >
-                  {community.name}
+                  <span className="min-w-0 wrap-anywhere">{community.name}</span>
+                  <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-primary" />
                 </Link>
               </li>
             ))}
@@ -48,7 +49,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <Button
             type="submit"
             variant="ghost"
-            className="w-full justify-start gap-3 px-3 font-normal"
+            className="w-full justify-start gap-3 px-3 font-semibold"
           >
             <LogOut aria-hidden="true" className="size-5" /> Log out
           </Button>
@@ -78,7 +79,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             <Link href="/dashboard" className="text-primary lg:hidden">
               <Logo compact />
             </Link>
-            <div className="flex items-center lg:ml-auto">
+            <div className="flex items-center gap-1.5 lg:ml-auto">
               <LightSwitch className="px-3" />
               <ButtonLink
                 href="/notifications"

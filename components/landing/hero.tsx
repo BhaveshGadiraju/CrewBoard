@@ -11,6 +11,7 @@ import {
   type CSSProperties,
 } from "react";
 import { HouseView } from "@/components/house/house";
+import { HouseLabel, type Pointing } from "@/components/house/label";
 import type { House, Pick } from "@/components/house/scene";
 import { EXAMPLES } from "@/components/landing/examples";
 import { LightSwitch } from "@/components/motion/light-switch";
@@ -26,6 +27,7 @@ const LIT = EXAMPLES.map((example) => example.room);
 export function Hero() {
   const router = useRouter();
   const [inside, setInside] = useState<RoomName | null>(null);
+  const [label, setLabel] = useState<Pointing | null>(null);
   const house = useRef<House | null>(null);
   const card = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -69,7 +71,15 @@ export function Hero() {
         inside={inside}
         onPick={onPick}
         onReady={(built) => (house.current = built)}
+        onHover={(pick, x, y) => {
+          if (!pick || inside) return setLabel(null);
+          if ("attic" in pick)
+            return setLabel({ title: "This room's free", action: "Sign up", x, y });
+          const room = EXAMPLES.find((item) => item.room === pick.room);
+          setLabel(room ? { title: room.title, by: room.by, action: "Look inside", x, y } : null);
+        }}
       />
+      {label && !inside && <HouseLabel {...label} />}
       <div className="pointer-events-none relative mx-auto max-w-[96rem] px-5 *:pointer-events-auto sm:px-10">
         <header className="flex items-center justify-between gap-4 py-5">
           <Logo className={cn(example && "rounded-xl bg-card px-3 py-1.5 text-foreground")} />

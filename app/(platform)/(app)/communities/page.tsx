@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Empty, PageHeader, Section } from "@/components/shared/bits";
+import { Empty, Go, PageHeader, Section } from "@/components/shared/bits";
 import { ButtonLink } from "@/components/ui/button";
 import { getCommunities, requireProfile } from "@/lib/data";
 import { CommunitySign } from "@/components/motion/community-sign";
@@ -18,9 +18,12 @@ function CommunityList({ items }: { items: Community[] }) {
           <Link
             href={`/communities/${community.slug}`}
             transitionTypes={["walk-in"]}
-            className="block h-full rounded-card motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-spring motion-safe:hover:-translate-y-1"
+            className="doorstep block h-full"
           >
-            <CommunitySign id={community.id} className="grid h-full content-start gap-2">
+            <CommunitySign
+              id={community.id}
+              className="relative grid h-full content-start gap-2 pr-16 sm:pr-20"
+            >
               <span className="font-display text-xl wrap-anywhere">{community.name}</span>
               {community.description && (
                 <span className="line-clamp-2 text-muted wrap-anywhere">
@@ -34,6 +37,7 @@ function CommunityList({ items }: { items: Community[] }) {
                   community.my_role === "admin" &&
                   ", you're an admin"}
               </span>
+              <Go className="absolute right-5 bottom-5" />
             </CommunitySign>
           </Link>
         </li>
