@@ -5,7 +5,7 @@ export default function Loading() {
   return (
     <Page>
       <div role="status" className="grid gap-4">
-        <span className="sr-only">Loading</span>
+        <h1 className="sr-only">Loading</h1>
         <div className="mb-6 h-10 w-56 rounded-xl bg-tint motion-safe:animate-flicker" />
         <div className="h-40 rounded-card bg-tint motion-safe:animate-flicker" />
         <div className="h-40 rounded-card bg-tint motion-safe:animate-flicker [animation-delay:250ms]" />

@@ -369,7 +369,6 @@
 }
 @keyframes pop {
   from {
-    opacity: 0;
     scale: 0.7;
   }
 }
@@ -421,7 +420,6 @@
 }
 @keyframes rise-in {
   from {
-    opacity: 0;
     transform: translateY(18px);
   }
 }

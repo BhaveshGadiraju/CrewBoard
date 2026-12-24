@@ -61,10 +61,10 @@ export function RoomLoading() {
   const sign = seen.get(id);
   return (
     <div role="status" className="grid gap-8">
-      <span className="sr-only">Loading</span>
+      {sign ? <span className="sr-only">Loading</span> : <h1 className="sr-only">Loading</h1>}
       <RoomSign id={id} category={sign?.category ?? "Other"} className="grid min-h-36 gap-4">
         {sign ? (
-          <p className="font-display text-3xl wrap-anywhere sm:text-4xl">{sign.title}</p>
+          <h1 className="font-display text-3xl wrap-anywhere sm:text-4xl">{sign.title}</h1>
         ) : (
           <span className="h-10 w-2/3 rounded-lg bg-tint motion-safe:animate-flicker" />
         )}

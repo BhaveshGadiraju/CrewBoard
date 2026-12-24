@@ -46,7 +46,7 @@ Moving through the app should feel like moving through the house, so each transi
 | lights-on            | content brightens where the flickering placeholders were | loading, and the default                    |
 | lights               | a circle spreads from the switch                         | changing between light and dark             |
 
-Keep each under 800ms and never delay a click for one. Text that is waiting to move must stay readable, so scroll reveals move without fading. A name must be unique on the page. The browser's own Back button does not animate, so pages opened from a list also have a Back link. The mouse trail and confetti are canvas drawings that ignore clicks. All of this is off with reduced motion.
+Keep each under 800ms and never delay a click for one. Text that is waiting to move must stay readable, so scroll reveals, rows and messages move without fading. Loading screens have a heading too. A name must be unique on the page. The browser's own Back button does not animate, so pages opened from a list also have a Back link. The mouse trail and confetti are canvas drawings that ignore clicks. All of this is off with reduced motion.
 
 ## Patterns
 
