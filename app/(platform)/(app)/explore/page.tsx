@@ -3,8 +3,11 @@ import { Empty, PageHeader } from "@/components/shared/bits";
 import { Filters } from "@/components/tasks/filters";
 import { TaskList } from "@/components/tasks/task-list";
 import { ButtonLink } from "@/components/ui/button";
+import { Street } from "@/components/house/street";
+import { assignRooms } from "@/lib/rooms";
 import { exploreTasks, getMyCommunities, getSkills, requireProfile } from "@/lib/data";
 import { explore } from "@/lib/validations";
+import { Page } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Explore" };
 
@@ -23,8 +26,16 @@ export default async function Explore({ searchParams }: PageProps<"/explore">) {
   for (const [key, value] of Object.entries({ q, ...rest, ...next }))
     if (value) more.set(key, value);
 
+  const tenants = [...assignRooms(items)].map(([room, task]) => ({
+    room,
+    id: task.id,
+    title: task.title,
+    category: task.category,
+    by: `${task.owner_name ?? "Former member"}, ${task.community_name}`,
+  }));
+
   return (
-    <>
+    <Page className="gap-6">
       <PageHeader title="Explore">Find work worth joining in your communities.</PageHeader>
       <Filters
         key={JSON.stringify({ q, ...rest })}
@@ -33,6 +44,7 @@ export default async function Explore({ searchParams }: PageProps<"/explore">) {
         skills={skills}
         active={active}
       />
+      {tenants.length > 0 && <Street tenants={tenants} />}
       <section aria-label="Results" className="grid gap-4">
         <h2 className="sr-only">Results</h2>
         {items.length ? (
@@ -83,6 +95,6 @@ export default async function Explore({ searchParams }: PageProps<"/explore">) {
           )}
         </div>
       </section>
-    </>
+    </Page>
   );
 }

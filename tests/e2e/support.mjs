@@ -37,3 +37,17 @@ export async function expectAccessible(page) {
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
 }
+
+/** Collects the name of every transition animation from now on, even on a busy computer. */
+export const watch = (page) =>
+  page.evaluate(() => {
+    window.moves = [];
+    document.documentElement.addEventListener("animationstart", (event) => {
+      if (event.pseudoElement.startsWith("::view-transition"))
+        window.moves.push(event.animationName);
+    });
+  });
+
+export const moves = (page) => page.evaluate(() => window.moves);
+export const expectMove = (page, name) =>
+  expect.poll(async () => (await moves(page)).join(" ")).toContain(name);

@@ -13,6 +13,7 @@ import {
 } from "react";
 import { unstable_rethrow } from "next/navigation";
 import { Check, CircleAlert, LoaderCircle } from "lucide-react";
+import { throwConfetti } from "@/components/motion/fireflies";
 import { Button, type ButtonVariant } from "@/components/ui/button";
 import type { ActionResult, FormAction } from "@/lib/result";
 import { cn } from "@/lib/utils";
@@ -54,7 +55,7 @@ export function Notice({ result }: { result: ActionResult | null }) {
       {result?.message && (
         <p
           className={cn(
-            "flex items-start gap-2 rounded-lg px-3 py-2.5 text-sm",
+            "flex items-start gap-2 rounded-lg px-3 py-2.5 text-sm motion-safe:animate-pop",
             result.ok ? "bg-tint" : "bg-destructive/10 text-destructive",
           )}
         >
@@ -132,7 +133,7 @@ export function SubmitButton({
 }
 
 const control =
-  "w-full rounded-lg border border-input bg-card px-3 py-2.5 text-base text-foreground aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive";
+  "w-full rounded-xl border-2 border-input/70 bg-card px-3 py-2.5 text-base text-foreground motion-safe:transition-[border-color,box-shadow] focus:border-primary focus:shadow-[0_0_0_4px_var(--tint)] aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive";
 
 function useField(name: string, hint?: string) {
   const id = useId();
@@ -319,7 +320,7 @@ export function SkillPicker({
           <label
             key={option.id}
             hidden={!option.name.includes(needle) && !chosen.has(option.id)}
-            className="flex min-h-9 items-center gap-1.5 rounded-full border border-input/60 bg-card px-3 text-sm select-none has-checked:border-primary has-checked:bg-tint has-checked:font-semibold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring [&[hidden]]:hidden"
+            className="flex min-h-9 items-center gap-1.5 rounded-full border border-input/60 bg-card px-3 text-sm select-none has-checked:border-ink has-checked:bg-sun has-checked:font-semibold has-checked:text-ink motion-safe:transition-[background-color,scale] motion-safe:duration-200 motion-safe:ease-spring motion-safe:active:scale-90 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring [&[hidden]]:hidden"
           >
             <input
               type="checkbox"
@@ -334,7 +335,9 @@ export function SkillPicker({
               }}
               className="sr-only"
             />
-            {chosen.has(option.id) && <Check aria-hidden="true" className="size-3.5" />}
+            {chosen.has(option.id) && (
+              <Check aria-hidden="true" className="size-3.5 motion-safe:animate-pop" />
+            )}
             {option.name}
           </label>
         ))}
@@ -362,6 +365,7 @@ export function ActionButton({
   className,
   confirm,
   label,
+  party = false,
 }: {
   action: FormAction;
   values: Record<string, string>;
@@ -370,6 +374,8 @@ export function ActionButton({
   className?: string;
   confirm?: { title: string; body: string; action: string };
   label?: string;
+  /** Throws confetti when it works. */
+  party?: boolean;
 }) {
   const { result, pending, submit } = useAction(action);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -377,7 +383,10 @@ export function ActionButton({
   function go() {
     const data = new FormData();
     for (const [key, value] of Object.entries(values)) data.set(key, value);
-    submit(data, () => dialog.current?.close());
+    submit(data, (outcome) => {
+      dialog.current?.close();
+      if (party && outcome.ok) throwConfetti();
+    });
   }
   return (
     <>
@@ -400,7 +409,7 @@ export function ActionButton({
           aria-labelledby={titleId}
           className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-card bg-card p-6 text-foreground shadow-sm"
         >
-          <h2 id={titleId} className="font-display text-xl font-semibold">
+          <h2 id={titleId} className="font-display text-xl">
             {confirm.title}
           </h2>
           <p className="mt-2 text-muted">{confirm.body}</p>

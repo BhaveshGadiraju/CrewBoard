@@ -2,7 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bell, LogOut, Plus } from "lucide-react";
 import { signOut } from "@/app/actions/auth";
-import { MobileMenu, NavLinks } from "@/components/layout/nav";
+import { Dock, ListMemory, MobileMenu, NavLinks } from "@/components/layout/nav";
+import { Fireflies } from "@/components/motion/fireflies";
+import { LightSwitch } from "@/components/motion/light-switch";
+import { FrontDoor } from "@/components/motion/page";
 import { Avatar, Logo } from "@/components/shared/figure";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { getMyCommunities, getUnreadCount, requireProfile } from "@/lib/data";
@@ -55,44 +58,59 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="lg:grid lg:grid-cols-[17rem_1fr]">
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Skip to content
-      </a>
-      <aside className="sticky top-0 hidden h-svh overflow-y-auto border-r border-border bg-card p-4 lg:block">
-        <Link href="/dashboard" className="mb-6 flex min-h-11 items-center px-2 text-primary">
-          <Logo />
-        </Link>
-        {sidebar}
-      </aside>
-      <div className="min-w-0">
-        <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-2 border-b border-border bg-background px-3 sm:px-8">
-          <MobileMenu>{sidebar}</MobileMenu>
-          <Link href="/dashboard" className="text-primary lg:hidden">
+    <FrontDoor>
+      <div className="min-h-svh bg-background lg:grid lg:grid-cols-[17rem_1fr]">
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
+        <aside className="fixture-sidebar sticky top-0 hidden h-svh overflow-y-auto border-r border-border bg-card p-4 lg:block">
+          <Link href="/dashboard" className="mb-6 flex min-h-11 items-center px-2 text-primary">
             <Logo />
           </Link>
-          <ButtonLink href="/notifications" variant="ghost" className="relative px-3 lg:ml-auto">
-            <Bell aria-hidden="true" className="size-5" />
-            <span className="max-sm:sr-only">Inbox</span>
-            {unread > 0 && (
-              <span className="min-w-5 rounded-full bg-apricot px-1.5 text-center text-xs leading-5 font-bold text-ink">
-                {unread > 99 ? "99+" : unread}
-                <span className="sr-only"> unread</span>
-              </span>
-            )}
-          </ButtonLink>
-        </header>
-        <main
-          id="main"
-          tabIndex={-1}
-          className="mx-auto grid max-w-5xl gap-10 px-4 py-8 outline-none sm:px-8 sm:py-10"
-        >
-          {children}
-        </main>
+          {sidebar}
+        </aside>
+        <div className="min-w-0">
+          <header className="fixture-header sticky top-0 z-20 flex min-h-16 items-center justify-between gap-2 border-b border-border bg-background px-3 sm:px-8">
+            <MobileMenu>{sidebar}</MobileMenu>
+            <Link href="/dashboard" className="text-primary lg:hidden">
+              <Logo />
+            </Link>
+            <div className="flex items-center lg:ml-auto">
+              <LightSwitch className="px-3" />
+              <ButtonLink
+                href="/notifications"
+                variant="ghost"
+                className="relative px-3"
+                transitionTypes={["floor-up"]}
+              >
+                <Bell aria-hidden="true" className="size-5" />
+                <span className="max-sm:sr-only">Inbox</span>
+                {unread > 0 && (
+                  <span
+                    key={unread}
+                    className="min-w-5 rounded-full motion-safe:animate-pop bg-coral px-1.5 text-center text-xs leading-5 font-bold text-ink"
+                  >
+                    {unread > 99 ? "99+" : unread}
+                    <span className="sr-only"> unread</span>
+                  </span>
+                )}
+              </ButtonLink>
+            </div>
+          </header>
+          <main
+            id="main"
+            tabIndex={-1}
+            className="mx-auto grid max-w-5xl px-4 py-8 outline-none max-lg:pb-28 sm:px-8 sm:py-10"
+          >
+            <ListMemory>{children}</ListMemory>
+          </main>
+        </div>
+        <Dock />
+        <Fireflies />
       </div>
-    </div>
+    </FrontDoor>
   );
 }

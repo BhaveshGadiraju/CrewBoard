@@ -9,7 +9,7 @@ export default async function ResetPassword() {
   await requireUser();
   return (
     <main className="mx-auto grid min-h-svh max-w-sm content-center gap-6 px-5">
-      <h1 className="font-display text-4xl font-semibold tracking-tight">Choose a new password</h1>
+      <h1 className="font-display text-4xl">Choose a new password</h1>
       <ActionForm action={resetPassword}>
         <TextField
           name="password"

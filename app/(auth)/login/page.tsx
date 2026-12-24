@@ -6,6 +6,7 @@ import { ActionForm, Notice, SubmitButton, TextField } from "@/components/ui/for
 import { getUserId } from "@/lib/data";
 import { hasSupabase } from "@/lib/env/public";
 import { safePath } from "@/lib/validations";
+import { Page } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Log in" };
 
@@ -14,8 +15,8 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
   const target = safePath(next);
   if (hasSupabase() && (await getUserId())) redirect(target);
   return (
-    <>
-      <h1 className="font-display text-4xl font-semibold tracking-tight">Welcome back</h1>
+    <Page className="gap-6">
+      <h1 className="font-display text-4xl">Welcome back</h1>
       {link === "expired" && (
         <Notice
           result={{
@@ -39,6 +40,7 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
       <p className="text-muted">
         <Link
           href="/forgot-password"
+          transitionTypes={["next-door"]}
           className="font-semibold text-primary underline underline-offset-4"
         >
           Forgot your password?
@@ -46,10 +48,14 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
       </p>
       <p className="text-muted">
         New here?{" "}
-        <Link href="/signup" className="font-semibold text-primary underline underline-offset-4">
+        <Link
+          href="/signup"
+          transitionTypes={["next-door"]}
+          className="font-semibold text-primary underline underline-offset-4"
+        >
           Create an account
         </Link>
       </p>
-    </>
+    </Page>
   );
 }

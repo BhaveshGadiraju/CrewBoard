@@ -6,6 +6,7 @@ import { ActionButton } from "@/components/ui/form";
 import { getInbox, requireProfile } from "@/lib/data";
 import { relativeTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { Page, Row } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Inbox" };
 
@@ -33,7 +34,7 @@ export default async function Inbox() {
   await requireProfile();
   const items = await getInbox();
   return (
-    <>
+    <Page>
       <PageHeader
         title="Inbox"
         action={
@@ -47,45 +48,49 @@ export default async function Inbox() {
       {items.length ? (
         <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-card">
           {items.map((item) => (
-            <li
-              key={item.id}
-              className={cn(
-                "flex flex-wrap items-center gap-x-4 gap-y-1 p-4 sm:px-5",
-                !item.read_at && "bg-tint",
-              )}
-            >
-              <div className="min-w-0 flex-1 basis-56">
-                <p className="wrap-anywhere">
-                  {describe(item)}{" "}
-                  <Link
-                    href={
-                      item.task ? `/tasks/${item.task.id}` : `/communities/${item.community?.slug}`
-                    }
-                    className="font-semibold underline underline-offset-4"
+            <Row key={item.id}>
+              <li
+                className={cn(
+                  "flex flex-wrap items-center gap-x-4 gap-y-1 p-4 motion-safe:transition-colors motion-safe:duration-700 sm:px-5",
+                  !item.read_at && "bg-tint",
+                )}
+              >
+                <div className="min-w-0 flex-1 basis-56">
+                  <p className="wrap-anywhere">
+                    {describe(item)}{" "}
+                    <Link
+                      transitionTypes={["walk-in"]}
+                      href={
+                        item.task
+                          ? `/tasks/${item.task.id}`
+                          : `/communities/${item.community?.slug}`
+                      }
+                      className="font-semibold underline underline-offset-4"
+                    >
+                      {item.task?.title ?? item.community?.name}
+                    </Link>
+                  </p>
+                  <p className="text-sm text-muted">
+                    {relativeTime(item.created_at)}
+                    {!item.read_at && <span className="sr-only">, unread</span>}
+                  </p>
+                </div>
+                {!item.read_at && (
+                  <ActionButton
+                    action={markRead}
+                    values={{ notificationId: item.id }}
+                    variant="ghost"
                   >
-                    {item.task?.title ?? item.community?.name}
-                  </Link>
-                </p>
-                <p className="text-sm text-muted">
-                  {relativeTime(item.created_at)}
-                  {!item.read_at && <span className="sr-only">, unread</span>}
-                </p>
-              </div>
-              {!item.read_at && (
-                <ActionButton
-                  action={markRead}
-                  values={{ notificationId: item.id }}
-                  variant="ghost"
-                >
-                  Mark as read
-                </ActionButton>
-              )}
-            </li>
+                    Mark as read
+                  </ActionButton>
+                )}
+              </li>
+            </Row>
           ))}
         </ul>
       ) : (
         <Empty title="Nothing new">Applications, decisions and team messages arrive here.</Empty>
       )}
-    </>
+    </Page>
   );
 }

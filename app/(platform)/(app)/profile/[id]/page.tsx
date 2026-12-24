@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { LocalTime } from "@/components/ui/form";
 import { getHistory, getProfile, requireProfile } from "@/lib/data";
 import { id } from "@/lib/validations";
+import { Page } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -24,9 +25,9 @@ export default async function ProfilePage({ params }: PageProps<"/profile/[id]">
   );
 
   return (
-    <>
+    <Page>
       <div className="flex flex-wrap items-center gap-6">
-        <Avatar id={profile.id} className="size-24" />
+        <Avatar id={profile.id} className="size-24 motion-safe:animate-pop" />
         <div className="min-w-0 flex-1 basis-64">
           <PageHeader
             title={profile.name}
@@ -55,6 +56,7 @@ export default async function ProfilePage({ params }: PageProps<"/profile/[id]">
                 {history.map((item) => (
                   <li key={item.id} className="p-4 sm:px-5">
                     <Link
+                      transitionTypes={["walk-in"]}
                       href={`/tasks/${item.id}`}
                       className="text-lg font-semibold wrap-anywhere hover:underline"
                     >
@@ -125,6 +127,6 @@ export default async function ProfilePage({ params }: PageProps<"/profile/[id]">
           )}
         </div>
       </div>
-    </>
+    </Page>
   );
 }

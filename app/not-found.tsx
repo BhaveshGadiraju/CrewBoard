@@ -8,9 +8,7 @@ export default function NotFound() {
       <Link href="/" className="text-primary">
         <Logo />
       </Link>
-      <h1 className="font-display text-4xl font-semibold tracking-tight">
-        There&rsquo;s nothing here
-      </h1>
+      <h1 className="font-display text-4xl">There&rsquo;s nothing here</h1>
       <p className="text-muted">The address may be mistyped, or the page has moved.</p>
       <ButtonLink href="/">Go home</ButtonLink>
     </main>

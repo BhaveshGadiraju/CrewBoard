@@ -9,6 +9,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { ActionButton, CopyLink } from "@/components/ui/form";
 import { exploreTasks, getCommunities, getMembers, getReports, requireProfile } from "@/lib/data";
 import { explore, slug as slugSchema } from "@/lib/validations";
+import { CommunitySign } from "@/components/motion/community-sign";
+import { Page, Row } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Community" };
 
@@ -21,11 +23,13 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
 
   if (community.my_status !== "active") {
     return (
-      <>
-        <PageHeader title={community.name}>
-          {community.description && <p className="wrap-anywhere">{community.description}</p>}
-          <p className="mt-1">{size}</p>
-        </PageHeader>
+      <Page>
+        <CommunitySign id={community.id}>
+          <PageHeader title={community.name}>
+            {community.description && <p className="wrap-anywhere">{community.description}</p>}
+            <p className="mt-1">{size}</p>
+          </PageHeader>
+        </CommunitySign>
         {community.my_status === "pending" ? (
           <Empty title="Your request is with the admins">
             You&rsquo;ll get a note in your inbox when they approve it.
@@ -45,7 +49,7 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
             </ActionButton>
           </Card>
         )}
-      </>
+      </Page>
     );
   }
 
@@ -65,57 +69,62 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
   });
 
   return (
-    <>
-      <PageHeader
-        title={community.name}
-        action={
-          <div className="flex flex-wrap gap-2">
-            <CopyLink path={`/communities/${community.slug}`} />
-            <ButtonLink href={`/tasks/new?community=${community.id}`}>Ask for help</ButtonLink>
-          </div>
-        }
-      >
-        {community.description && <p className="wrap-anywhere">{community.description}</p>}
-        <p className="mt-1">{size}</p>
-      </PageHeader>
+    <Page>
+      <CommunitySign id={community.id}>
+        {" "}
+        <PageHeader
+          title={community.name}
+          action={
+            <div className="flex flex-wrap gap-2">
+              <CopyLink path={`/communities/${community.slug}`} />
+              <ButtonLink href={`/tasks/new?community=${community.id}`}>Ask for help</ButtonLink>
+            </div>
+          }
+        >
+          {community.description && <p className="wrap-anywhere">{community.description}</p>}
+          <p className="mt-1">{size}</p>
+        </PageHeader>
+      </CommunitySign>
 
       {isAdmin && waiting.length > 0 && (
         <Section title="Waiting to join">
           <ul className="grid gap-3">
             {waiting.map((row) => (
-              <li key={row.profile_id}>
-                <Card className="flex flex-wrap items-center gap-4">
-                  <Avatar id={row.profile_id} />
-                  <div className="min-w-0 flex-1 basis-48">
-                    <Link
-                      href={`/profile/${row.profile_id}`}
-                      className="font-semibold wrap-anywhere hover:underline"
-                    >
-                      {row.person.name}
-                    </Link>
-                    {row.person.headline && (
-                      <p className="text-sm text-muted">{row.person.headline}</p>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <ActionButton
-                      action={decideMembership}
-                      values={decide(row.profile_id, "approve")}
-                      variant="primary"
-                      label={`Approve ${row.person.name}`}
-                    >
-                      Approve
-                    </ActionButton>
-                    <ActionButton
-                      action={decideMembership}
-                      values={decide(row.profile_id, "decline")}
-                      label={`Decline ${row.person.name}`}
-                    >
-                      Decline
-                    </ActionButton>
-                  </div>
-                </Card>
-              </li>
+              <Row key={row.profile_id} name={`member-${row.profile_id}`}>
+                <li>
+                  <Card className="flex flex-wrap items-center gap-4">
+                    <Avatar id={row.profile_id} />
+                    <div className="min-w-0 flex-1 basis-48">
+                      <Link
+                        href={`/profile/${row.profile_id}`}
+                        className="font-semibold wrap-anywhere hover:underline"
+                      >
+                        {row.person.name}
+                      </Link>
+                      {row.person.headline && (
+                        <p className="text-sm text-muted">{row.person.headline}</p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <ActionButton
+                        action={decideMembership}
+                        values={decide(row.profile_id, "approve")}
+                        variant="primary"
+                        label={`Approve ${row.person.name}`}
+                      >
+                        Approve
+                      </ActionButton>
+                      <ActionButton
+                        action={decideMembership}
+                        values={decide(row.profile_id, "decline")}
+                        label={`Decline ${row.person.name}`}
+                      >
+                        Decline
+                      </ActionButton>
+                    </div>
+                  </Card>
+                </li>
+              </Row>
             ))}
           </ul>
         </Section>
@@ -186,56 +195,58 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
       <Section title="Members">
         <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-card">
           {active.map((row) => (
-            <li key={row.profile_id} className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
-              <Avatar id={row.profile_id} />
-              <div className="min-w-0 flex-1 basis-48">
-                <Link
-                  href={`/profile/${row.profile_id}`}
-                  className="font-semibold wrap-anywhere hover:underline"
-                >
-                  {row.person.name}
-                </Link>
-                <p className="text-sm text-muted wrap-anywhere">
-                  {[row.role === "admin" && "Admin", row.person.headline]
-                    .filter(Boolean)
-                    .join(", ")}
-                </p>
-              </div>
-              {isAdmin && row.profile_id !== me.id && (
-                <div className="flex flex-wrap gap-1">
-                  <ActionButton
-                    action={decideMembership}
-                    values={decide(row.profile_id, row.role === "admin" ? "demote" : "promote")}
-                    variant="ghost"
-                    label={`${row.role === "admin" ? "Remove admin role from" : "Make admin:"} ${row.person.name}`}
-                    confirm={
-                      row.role === "admin"
-                        ? undefined
-                        : {
-                            title: `Make ${row.person.name} an admin?`,
-                            body: "They'll be able to approve and suspend members, including you.",
-                            action: "Make admin",
-                          }
-                    }
+            <Row key={row.profile_id} name={`member-${row.profile_id}`}>
+              <li className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
+                <Avatar id={row.profile_id} />
+                <div className="min-w-0 flex-1 basis-48">
+                  <Link
+                    href={`/profile/${row.profile_id}`}
+                    className="font-semibold wrap-anywhere hover:underline"
                   >
-                    {row.role === "admin" ? "Remove admin role" : "Make admin"}
-                  </ActionButton>
-                  <ActionButton
-                    action={decideMembership}
-                    values={decide(row.profile_id, "suspend")}
-                    variant="ghost"
-                    label={`Suspend ${row.person.name}`}
-                    confirm={{
-                      title: `Suspend ${row.person.name}?`,
-                      body: "They'll lose access straight away and leave any teams they're on here.",
-                      action: "Suspend",
-                    }}
-                  >
-                    Suspend
-                  </ActionButton>
+                    {row.person.name}
+                  </Link>
+                  <p className="text-sm text-muted wrap-anywhere">
+                    {[row.role === "admin" && "Admin", row.person.headline]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
                 </div>
-              )}
-            </li>
+                {isAdmin && row.profile_id !== me.id && (
+                  <div className="flex flex-wrap gap-1">
+                    <ActionButton
+                      action={decideMembership}
+                      values={decide(row.profile_id, row.role === "admin" ? "demote" : "promote")}
+                      variant="ghost"
+                      label={`${row.role === "admin" ? "Remove admin role from" : "Make admin:"} ${row.person.name}`}
+                      confirm={
+                        row.role === "admin"
+                          ? undefined
+                          : {
+                              title: `Make ${row.person.name} an admin?`,
+                              body: "They'll be able to approve and suspend members, including you.",
+                              action: "Make admin",
+                            }
+                      }
+                    >
+                      {row.role === "admin" ? "Remove admin role" : "Make admin"}
+                    </ActionButton>
+                    <ActionButton
+                      action={decideMembership}
+                      values={decide(row.profile_id, "suspend")}
+                      variant="ghost"
+                      label={`Suspend ${row.person.name}`}
+                      confirm={{
+                        title: `Suspend ${row.person.name}?`,
+                        body: "They'll lose access straight away and leave any teams they're on here.",
+                        action: "Suspend",
+                      }}
+                    >
+                      Suspend
+                    </ActionButton>
+                  </div>
+                )}
+              </li>
+            </Row>
           ))}
         </ul>
         {isAdmin && suspended.length > 0 && (
@@ -276,6 +287,6 @@ export default async function CommunityPage({ params }: PageProps<"/communities/
           Leave community
         </ActionButton>
       </div>
-    </>
+    </Page>
   );
 }

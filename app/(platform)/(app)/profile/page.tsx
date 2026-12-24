@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/shared/bits";
 import { ProfileForm } from "@/components/shared/profile-form";
 import { ButtonLink } from "@/components/ui/button";
 import { getProfile, requireProfile } from "@/lib/data";
+import { Page } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Your profile" };
 
@@ -11,7 +12,7 @@ export default async function OwnProfile() {
   const me = await requireProfile();
   const profile = await getProfile(me.id);
   return (
-    <>
+    <Page>
       <PageHeader
         title="Your profile"
         action={
@@ -25,6 +26,6 @@ export default async function OwnProfile() {
       <div className="max-w-2xl">
         <ProfileForm action={saveProfile} submit="Save profile" profile={profile ?? undefined} />
       </div>
-    </>
+    </Page>
   );
 }

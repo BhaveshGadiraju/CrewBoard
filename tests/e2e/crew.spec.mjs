@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { emailLink, expectAccessible, join } from "./support.mjs";
+import { emailLink, expectAccessible, join, expectMove, watch } from "./support.mjs";
 
 test("a new person signs up, confirms by email and sets up a profile", async ({ page }) => {
   const email = `new-${randomUUID().slice(0, 8)}@e2e.test`;
@@ -44,6 +44,8 @@ test("a new person signs up, confirms by email and sets up a profile", async ({ 
 });
 
 test("a request goes from posted to finished, privately", async ({ browser }) => {
+  // Three people in three browsers, each drawing the 3D house without a graphics chip.
+  test.setTimeout(150_000);
   const slug = `club-${randomUUID().slice(0, 8)}`;
   const [maya, eli, jo] = await Promise.all(
     ["Maya", "Eli", "Jo"].map((name) => join(browser, name)),
@@ -95,7 +97,9 @@ test("a request goes from posted to finished, privately", async ({ browser }) =>
 
   await maya.page.goto("/dashboard");
   await maya.page.getByRole("link", { name: /2 people want to help with/ }).click();
+  await watch(maya.page);
   await maya.page.getByRole("button", { name: "Accept Eli" }).click();
+  await expectMove(maya.page, `person-${eli.id}`);
   await expect(maya.page.getByRole("button", { name: "Mark complete" })).toBeVisible();
 
   await eli.page.reload();

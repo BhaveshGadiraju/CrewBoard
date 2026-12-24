@@ -12,9 +12,7 @@ export default async function Onboarding() {
   return (
     <main className="mx-auto max-w-xl px-5 py-10 sm:py-16">
       <Logo className="text-primary" />
-      <h1 className="mt-10 font-display text-4xl font-semibold tracking-tight">
-        Introduce yourself
-      </h1>
+      <h1 className="mt-10 font-display text-4xl">Introduce yourself</h1>
       <p className="mt-2 mb-8 text-muted">
         People in your communities will see this. Only your name is needed, and you can change it
         all later.

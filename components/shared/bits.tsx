@@ -15,9 +15,7 @@ export function PageHeader({
   return (
     <header className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="font-display text-3xl font-semibold tracking-tight wrap-anywhere sm:text-4xl">
-          {title}
-        </h1>
+        <h1 className="font-display text-3xl wrap-anywhere sm:text-4xl">{title}</h1>
         {children && <div className="mt-2 max-w-[65ch] text-muted">{children}</div>}
       </div>
       {action}
@@ -45,7 +43,7 @@ export function Section({
   return (
     <section className="grid gap-4">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="font-display text-xl font-semibold">{title}</h2>
+        <h2 className="font-display text-xl">{title}</h2>
         {action}
       </div>
       {children}
@@ -64,7 +62,7 @@ export function Empty({
 }) {
   return (
     <div className="grid justify-items-start gap-2 rounded-card border border-dashed border-input/60 p-6 sm:p-8">
-      <p className="font-display text-lg font-semibold">{title}</p>
+      <p className="font-display text-lg">{title}</p>
       {children && <p className="max-w-[60ch] text-muted">{children}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>

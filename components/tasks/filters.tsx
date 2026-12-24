@@ -30,7 +30,7 @@ function Filter({
         id={id}
         name={name}
         defaultValue={value ?? ""}
-        className="min-h-11 w-full rounded-lg border border-input bg-card px-3"
+        className="min-h-11 w-full rounded-xl border-2 border-input/70 bg-card px-3"
       >
         {children}
       </select>
@@ -87,14 +87,14 @@ export function Filters({
             placeholder="Search requests"
             maxLength={100}
             defaultValue={current.q}
-            className="min-h-12 w-full rounded-lg border border-input bg-card pr-3 pl-11"
+            className="min-h-12 w-full rounded-xl border-2 border-input/70 bg-card pr-3 pl-11 focus:border-primary"
           />
         </div>
         <Button type="submit" className="min-h-12" disabled={pending}>
           Search
         </Button>
       </div>
-      <details open={active > 0} className="group rounded-card border border-border bg-card">
+      <details open={active > 0} className="group rounded-card bg-card">
         <summary className="flex min-h-11 items-center gap-2 px-4 font-semibold select-none">
           <SlidersHorizontal aria-hidden="true" className="size-4" />
           Filter and sort

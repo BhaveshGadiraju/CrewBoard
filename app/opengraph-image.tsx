@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Crewboard. Good people. Great things. Together.";
+export const alt = "Crewboard. Find a project that needs you tonight.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,14 +17,14 @@ export default async function Image() {
         alignItems: "center",
         justifyContent: "space-between",
         padding: 80,
-        background: "#0f4a37",
-        color: "#faf8f1",
+        background: "#1d2b9e",
+        color: "#ffffff",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", fontSize: 88, lineHeight: 1.05 }}>
-        <span>Good people.</span>
-        <span>Great things.</span>
-        <span style={{ color: "#ffcf59" }}>Together.</span>
+        <span>Find a project</span>
+        <span>that needs you</span>
+        <span>tonight.</span>
         <span style={{ marginTop: 40, fontSize: 36 }}>Crewboard</span>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element -- next/og renders plain images */}

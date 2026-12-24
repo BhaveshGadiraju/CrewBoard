@@ -4,8 +4,16 @@ import { expect, test } from "@playwright/test";
 test("the public introduction works before sign-in", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    /Good people\.\s*Great things\.\s*Together\./,
+    "Find a project that needs you tonight.",
   );
+  await page.getByRole("button", { name: "Look inside" }).click();
+  const room = page.getByRole("dialog", { name: /Poster for Friday's double feature/ });
+  await expect(room).toBeFocused();
+  await room.getByRole("button", { name: "Next room" }).click();
+  await expect(page.getByRole("dialog", { name: /spring zine/ })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Look inside" })).toBeFocused();
   await page.getByRole("tab", { name: /Team up/ }).click();
   await expect(page.getByRole("tabpanel")).toContainText("Yes to hand lettering");
   await page.keyboard.press("ArrowDown");

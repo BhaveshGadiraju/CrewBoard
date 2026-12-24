@@ -2,7 +2,10 @@
 @source "../app";
 @source "../components";
 
-@theme {
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Inline, so a .room can change these for everything inside it. */
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -11,60 +14,94 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-ring: var(--primary);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-tint: var(--tint);
+  --color-room: var(--room);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
 
-  /* Brand colors stay the same in light and dark. Pair the bright ones with ink. */
-  --color-forest: #0f4a37;
-  --color-cream: #faf8f1;
-  --color-ink: #14291f;
-  --color-apricot: #fa8862;
-  --color-butter: #ffcf59;
-  --color-mint: #99d6b0;
+  --font-sans: var(--font-figtree), Arial, sans-serif;
+  --font-display: var(--font-caprasimo), Georgia, serif;
+}
 
-  --font-sans: var(--font-instrument), Arial, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-instrument), Arial, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
-  --radius-card: 1rem;
+/* Brand colors stay the same in light and dark. Pair the bright ones with ink. */
+@theme {
+  --color-night: #1d2b9e;
+  --color-cream: #ffffff;
+  --color-ink: #141a52;
+  --color-sun: #ffd12e;
+  --color-coral: #ff8f7a;
+  --color-leaf: #8fdc72;
+  --color-lilac: #c9b0ff;
+
+  --radius-card: 1.125rem;
+  --ease-spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+  --ease-lift: cubic-bezier(0.6, 0.05, 0.15, 1);
   --animate-gather: gather 900ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  --animate-pop: pop 380ms var(--ease-spring) backwards;
+  --animate-flicker: flicker 1.5s ease-in-out infinite;
 }
 
 @layer base {
   :root {
-    color-scheme: light dark;
-    --background: #f5f7f2;
-    --foreground: #14291f;
+    color-scheme: light;
+    --background: #e2f4ff;
+    --foreground: #141a52;
     --card: #ffffff;
-    --primary: #17634a;
+    --primary: #2b36c9;
     --primary-foreground: #ffffff;
-    --muted: #53635b;
-    --border: #dbe2d8;
-    --input: #7b8d83;
-    --destructive: #aa3429;
+    --muted: #474d7e;
+    --border: #141a5224;
+    --input: #6f76a8;
+    --destructive: #b3261e;
     --destructive-foreground: #ffffff;
-    --tint: #e4f1e7;
+    --tint: #dfe5ff;
+    --ring: #2b36c9;
+    --room: #c9b0ff;
+    --action: #ffd12e;
+    --action-foreground: #141a52;
+    --slab: #ff7f8e;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --background: #0e1813;
-      --foreground: #e9f1ea;
-      --card: #15231c;
-      --primary: #8fd6b0;
-      --primary-foreground: #0c2118;
-      --muted: #a4b6ab;
-      --border: #293c32;
-      --input: #6c8377;
-      --destructive: #ff9d8f;
-      --destructive-foreground: #3a0d07;
-      --tint: #1d3528;
-    }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #141c6e;
+    --foreground: #ffffff;
+    --card: #202c94;
+    --primary: #ffd95a;
+    --primary-foreground: #141a52;
+    --muted: #c5ccff;
+    --border: #ffffff26;
+    --input: #8f9aee;
+    --destructive: #ffb3a8;
+    --destructive-foreground: #3a0d07;
+    --tint: #3442b8;
+    --ring: #ffd95a;
+  }
+
+  /* Anything in a room wears that room's color, with ink on top in both themes. */
+  .room {
+    color-scheme: light;
+    --background: var(--room);
+    --foreground: #141a52;
+    --card: #ffffff;
+    --primary: #141a52;
+    --primary-foreground: #ffffff;
+    --muted: #2a3068;
+    --border: #141a5233;
+    --input: #141a5299;
+    --tint: #ffffff8f;
+    --ring: #141a52;
+    --destructive: #8c1410;
+    --action: #141a52;
+    --action-foreground: #ffffff;
+    background: var(--room);
+    color: var(--foreground);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-ring);
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
   }
 
@@ -78,10 +115,249 @@
   h2,
   h3 {
     text-wrap: balance;
+    letter-spacing: -0.01em;
   }
 
   dialog::backdrop {
-    background: rgb(8 20 14 / 0.55);
+    background: rgb(12 16 60 / 0.6);
+  }
+
+  details::details-content {
+    transition:
+      height 260ms var(--ease-lift),
+      content-visibility 260ms allow-discrete;
+    height: 0;
+    overflow: clip;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+/* ---------- Motion ----------
+   The app is a house. Main destinations are floors, a request is a room you walk into,
+   and signing in is the front door. docs/DESIGN_SYSTEM.md lists every transition. */
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-in 340ms var(--ease-spring);
+  }
+  dialog[open]::backdrop {
+    animation: fade-in 200ms ease-out;
+  }
+  dialog.drawer[open] {
+    animation: drawer-in 340ms var(--ease-lift);
+  }
+
+  /* Sections step forward as they scroll into view, where the browser can link the two. */
+  @supports (animation-timeline: view()) {
+    .arrive {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+  }
+
+  /* Rows arrive one after another. */
+  .stagger > * {
+    animation: rise-in 420ms var(--ease-lift) backwards;
+    animation-delay: calc(min(sibling-index(), 8) * 45ms);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--ease-lift);
+  }
+
+  /* Floors: the page rides past like a lift, with the floor slab between the two. */
+  ::view-transition-new(.floor-down),
+  ::view-transition-new(.floor-up) {
+    box-shadow:
+      0 -14px 0 0 var(--color-cream),
+      0 -34px 0 0 var(--slab),
+      0 -48px 0 0 var(--color-cream);
+  }
+  /* Solid, and only one screen tall, so the two pages never show through each other. */
+  ::view-transition-new(.floor-down) {
+    background: var(--background);
+  }
+  ::view-transition-new(.floor-up) {
+    box-shadow: none;
+    background: var(--background);
+    clip-path: inset(0 0 max(0px, 100% - 100vh) 0);
+  }
+  ::view-transition-old(.floor-up) {
+    box-shadow:
+      0 -14px 0 0 var(--color-cream),
+      0 -34px 0 0 var(--slab),
+      0 -48px 0 0 var(--color-cream);
+  }
+  ::view-transition-old(.floor-down) {
+    animation: 480ms var(--ease-lift) both lift-out-up;
+  }
+  ::view-transition-new(.floor-down) {
+    animation: 480ms var(--ease-lift) both lift-in-up;
+  }
+  ::view-transition-old(.floor-up) {
+    animation: 480ms var(--ease-lift) both lift-out-down;
+  }
+  ::view-transition-new(.floor-up) {
+    animation: 480ms var(--ease-lift) both lift-in-down;
+  }
+
+  /* Rooms: step toward the card, or back out of it. */
+  ::view-transition-old(.walk-in) {
+    animation: 260ms ease-in both step-past;
+  }
+  ::view-transition-new(.walk-in) {
+    animation: 420ms var(--ease-lift) 80ms both step-closer;
+  }
+  ::view-transition-old(.walk-out) {
+    animation: 240ms ease-in both step-closer reverse;
+  }
+  ::view-transition-new(.walk-out) {
+    animation: 420ms var(--ease-lift) 60ms both step-past reverse;
+  }
+
+  /* The card that becomes the room's sign. */
+  ::view-transition-group(.sign) {
+    animation-duration: 520ms;
+    animation-timing-function: cubic-bezier(0.35, 1.25, 0.4, 1);
+    z-index: 5;
+  }
+  ::view-transition-old(.sign),
+  ::view-transition-new(.sign) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    overflow: clip;
+    border-radius: var(--radius-card);
+  }
+
+  /* The front door: an arched doorway grows until you are inside. */
+  ::view-transition-group(.door) {
+    filter: drop-shadow(7px 0 0 var(--color-cream)) drop-shadow(-7px 0 0 var(--color-cream))
+      drop-shadow(0 -7px 0 var(--color-cream)) drop-shadow(0 0 26px var(--color-sun));
+  }
+  ::view-transition-old(.leaving) {
+    animation: 760ms cubic-bezier(0.5, 0, 0.8, 0.5) both approach;
+    transform-origin: 50% 40vh;
+  }
+  ::view-transition-new(.door) {
+    animation: 760ms cubic-bezier(0.65, 0, 0.2, 1) both doorway;
+  }
+
+  /* Loading gives way to the real thing. */
+  ::view-transition-old(.lights-on) {
+    animation: 160ms ease-out both fade-out;
+  }
+  ::view-transition-new(.lights-on) {
+    animation: 460ms var(--ease-lift) both lights-on;
+  }
+
+  /* Tabs sit side by side on one landing. */
+  ::view-transition-old(.next-door) {
+    animation: 180ms ease-in both side-out;
+  }
+  ::view-transition-new(.next-door) {
+    animation: 360ms var(--ease-lift) 90ms both side-in;
+  }
+  ::view-transition-old(.back-door) {
+    animation: 180ms ease-in both side-in reverse;
+  }
+  ::view-transition-new(.back-door) {
+    animation: 360ms var(--ease-lift) 90ms both side-out reverse;
+  }
+
+  /* Rows shuffle to their new places, new ones pop in and old ones drop away. */
+  ::view-transition-old(.row-out) {
+    animation: 220ms ease-in both drop;
+  }
+  ::view-transition-new(.row-in) {
+    animation: 420ms var(--ease-spring) 60ms both pop;
+  }
+
+  /* A person crossing the page to join the crew. */
+  ::view-transition-group(.person) {
+    animation-duration: 760ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+    z-index: 20;
+  }
+  ::view-transition-image-pair(.person) {
+    animation: hop 760ms linear both;
+  }
+
+  /* Light switch. The circle starts at the switch. */
+  :root:active-view-transition-type(lights) {
+    &::view-transition-group(*) {
+      animation: none;
+    }
+    &::view-transition-old(root) {
+      animation: none;
+    }
+    &::view-transition-new(root) {
+      animation: 620ms cubic-bezier(0.5, 0, 0.2, 1) both light-circle;
+      mix-blend-mode: normal;
+    }
+  }
+}
+
+/* The page moves, the building doesn't. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(app-sidebar),
+::view-transition-group(app-header),
+::view-transition-group(app-dock) {
+  animation: none;
+  z-index: 10;
+}
+::view-transition-old(app-sidebar),
+::view-transition-old(app-header),
+::view-transition-old(app-dock) {
+  display: none;
+}
+::view-transition-new(app-sidebar),
+::view-transition-new(app-header),
+::view-transition-new(app-dock) {
+  animation: none;
+}
+/* Coming in through the front door, the furniture waits for the door to open. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(app-sidebar):only-child,
+  ::view-transition-new(app-header):only-child,
+  ::view-transition-new(app-dock):only-child {
+    animation: fade-in 260ms ease-out 560ms both;
+  }
+}
+/* The light switch changes everything at once, so nothing gets its own layer. */
+@layer utilities {
+  .fixture-sidebar {
+    view-transition-name: app-sidebar;
+  }
+  .fixture-header {
+    view-transition-name: app-header;
+  }
+  .fixture-dock {
+    view-transition-name: app-dock;
+  }
+  :root:active-view-transition-type(lights) :is(.fixture-sidebar, .fixture-header, .fixture-dock) {
+    view-transition-name: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  ::view-transition-old(*) {
+    display: none;
   }
 }
 
@@ -89,5 +365,158 @@
   from {
     opacity: 0;
     transform: translateY(-140px) rotate(-24deg);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.6;
+  }
+  62% {
+    opacity: 1;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-38deg) scale(0.92);
+    transform-origin: left center;
+  }
+  to {
+    transform-origin: left center;
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+/* Movement only: text waiting to arrive must stay readable. */
+@keyframes arrive {
+  from {
+    transform: translateY(56px) scale(0.96);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes lift-out-up {
+  to {
+    transform: translateY(-110vh);
+  }
+}
+@keyframes lift-in-up {
+  from {
+    transform: translateY(110vh);
+  }
+}
+@keyframes lift-out-down {
+  to {
+    transform: translateY(110vh);
+  }
+}
+@keyframes lift-in-down {
+  from {
+    transform: translateY(-110vh);
+  }
+}
+@keyframes step-past {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes step-closer {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(24px);
+  }
+}
+@keyframes approach {
+  to {
+    transform: scale(2.1);
+    filter: brightness(0.75);
+  }
+}
+@keyframes doorway {
+  from {
+    clip-path: inset(38vh 46% calc(100% - 66vh) 46% round 50vw 50vw 0 0);
+  }
+  35% {
+    clip-path: inset(30vh 40% calc(100% - 74vh) 40% round 50vw 50vw 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0 0 0 0);
+  }
+}
+@keyframes lights-on {
+  from {
+    opacity: 0;
+    filter: brightness(0.4) saturate(0.6);
+    transform: translateY(14px);
+  }
+}
+@keyframes side-out {
+  to {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+@keyframes side-in {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@keyframes drop {
+  to {
+    opacity: 0;
+    transform: translateY(26px) rotate(1.5deg);
+  }
+}
+@keyframes hop {
+  0%,
+  33%,
+  66%,
+  100% {
+    transform: translateY(0);
+  }
+  16%,
+  50%,
+  83% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes light-circle {
+  from {
+    clip-path: circle(0 at var(--switch-x, 100%) var(--switch-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--switch-x, 100%) var(--switch-y, 0));
   }
 }

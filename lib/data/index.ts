@@ -181,7 +181,8 @@ export async function getHistory(profileId: string) {
 
 export async function getMyWork(me: string) {
   const db = await createClient();
-  const task = "id, title, status, deadline, community:communities!tasks_community_id_fkey(name)";
+  const task =
+    "id, title, category, status, deadline, community:communities!tasks_community_id_fkey(name)";
   const [posted, team, applied, saved] = await Promise.all([
     db
       .from("tasks")

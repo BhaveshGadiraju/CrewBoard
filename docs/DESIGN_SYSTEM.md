@@ -1,25 +1,52 @@
 # Crewboard design system
 
-**Good people. Great things. Together.** Lead with the people and the work. Use direct verbs like “Ask for help” and “Apply to join”. Four figures gathering around one piece of work are the brand idea. They form the logo, each person's avatar and the crew indicator, which fills one figure per person who joins. Keep large illustration on public pages.
+**Good people. Great things. Together.** Lead with the people and the work. Use direct verbs like “Ask for help” and “Apply to join”. Four figures gathering around one piece of work are the brand idea. They form the logo, each person's avatar and the crew indicator, which fills one figure per person who joins. Outside the public page and Explore, keep illustration small.
+
+## The house
+
+Crewboard is a house with its lights on. Each request is a room, and a lit room has someone in it who needs help. The nine categories map to nine rooms in [lib/rooms.ts](../lib/rooms.ts), each with one color and one 3D set. A request keeps its room color in every list and on its own page. A community keeps one color in the same way.
+
+The 3D house appears on the public page and on Explore. It is decoration: it is hidden from assistive technology, and everything it shows is also ordinary text and links nearby. The public page shows labelled example requests, and Explore shows only real ones. Without WebGL the painted sky remains. On a computer without a graphics chip, or with reduced motion, it is a still picture.
 
 ## Tokens
 
 [app/globals.css](../app/globals.css) defines Tailwind theme values. Use semantic classes such as bg-background and text-foreground.
 
-| Token                        | Light                       | Dark              | Use                                    |
-| ---------------------------- | --------------------------- | ----------------- | -------------------------------------- |
-| background / card            | #F5F7F2 / #FFFFFF           | #0E1813 / #15231C | canvas and raised surfaces             |
-| foreground / muted           | #14291F / #53635B           | #E9F1EA / #A4B6AB | titles and secondary text              |
-| primary / primary-foreground | #17634A / #FFFFFF           | #8FD6B0 / #0C2118 | main action and its label              |
-| border / input               | #DBE2D8 / #7B8D83           | #293C32 / #6C8377 | separators and field outlines          |
-| tint                         | #E4F1E7                     | #1D3528           | tags, current page, unread and updates |
-| destructive                  | #AA3429                     | #FF9D8F           | destructive actions and errors         |
-| forest / cream / ink         | #0F4A37 / #FAF8F1 / #14291F | same              | brand panels and text on them          |
-| apricot / butter / mint      | #FA8862 / #FFCF59 / #99D6B0 | same              | figures and highlights, with ink text  |
+| Token                        | Light                                 | Dark                | Use                                   |
+| ---------------------------- | ------------------------------------- | ------------------- | ------------------------------------- |
+| background / card            | #E2F4FF / #FFFFFF                     | #141C6E / #202C94   | canvas and raised surfaces            |
+| foreground / muted           | #141A52 / #474D7E                     | #FFFFFF / #C5CCFF   | titles and secondary text             |
+| primary / primary-foreground | #2B36C9 / #FFFFFF                     | #FFD95A / #141A52   | links, current tab, checked boxes     |
+| action / action-foreground   | #FFD12E / #141A52                     | same                | the main button                       |
+| border / input               | 14% ink / #6F76A8                     | 15% white / #8F9AEE | separators and field outlines         |
+| tint                         | #DFE5FF                               | #3442B8             | tags, unread and updates              |
+| destructive                  | #B3261E                               | #FFB3A8             | destructive actions and errors        |
+| night / cream / ink          | #1D2B9E / #FFFFFF / #141A52           | same                | brand panels and text on them         |
+| sun / coral / leaf / lilac   | #FFD12E / #FF8F7A / #8FDC72 / #C9B0FF | same                | figures and highlights, with ink text |
 
-- Use Instrument Sans for UI and Bricolage Grotesque (font-display) for headings, both self-hosted by next/font. Body 16/24, metadata 14/20, card titles 20/28 semibold, page titles 32/40. Reserve italic Georgia for short brand phrases. The public headline scales from 44 to 104px.
-- Use a 4px grid. Give related controls 8px, form rows 16px, cards 20–24px padding and sections 32–48px separation. Cap reading width near 65 characters.
-- Use rounded-lg (8px) for controls, rounded-card (16px) for cards, full circles for avatars. Use a 1px border for cards and Tailwind shadow-sm only for floating surfaces.
+- Put the `room` class and a `--room` color on a surface to change every token inside it to ink on that color, in both themes.
+- Dark is `data-theme="dark"` on the html element. It follows the system until someone uses the light switch, which is then remembered in localStorage.
+- Use Figtree for UI and Caprasimo (font-display) for headings, both self-hosted by next/font. Caprasimo has one weight, so never add bold to it. Body 16/24, metadata 14/20.
+- Use a 4px grid. Give related controls 8px, form rows 16px, cards 20–28px padding and sections 32–48px separation. Cap reading width near 65 characters.
+- Use rounded-xl (12px) for controls, rounded-card (18px) for cards, full circles for avatars.
+
+## Transitions
+
+Moving through the app should feel like moving through the house, so each transition says where you went. They use React's ViewTransition with styles in app/globals.css. A link picks its move with `transitionTypes`. Wrap a page in `Page` and a list row in `Row`, both from components/motion/page.tsx.
+
+| Name                 | What it looks like                                       | Use                                         |
+| -------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| door                 | an arched doorway grows until you are inside             | public page, signing in and the app         |
+| floor-down, floor-up | a lift, with the floor passing by                        | between the main destinations, in nav order |
+| walk-in, walk-out    | stepping closer or back                                  | a list and one of its items                 |
+| sign                 | the card grows into the header of its page               | shared between the two by RoomSign          |
+| next-door, back-door | sideways through a wall                                  | tabs, and log in to sign up                 |
+| row-in, row-out      | a row pops in, drops away or slides to its new place     | filters, comments and applications          |
+| person               | an avatar walks from the applications to the crew        | accepting someone                           |
+| lights-on            | content brightens where the flickering placeholders were | loading, and the default                    |
+| lights               | a circle spreads from the switch                         | changing between light and dark             |
+
+Keep each under 800ms and never delay a click for one. Text that is waiting to move must stay readable, so scroll reveals move without fading. A name must be unique on the page. The browser's own Back button does not animate, so pages opened from a list also have a Back link. The mouse trail and confetti are canvas drawings that ignore clicks. All of this is off with reduced motion.
 
 ## Patterns
 
@@ -41,4 +68,4 @@ Public routes are /, /login, /signup and /forgot-password. New accounts go throu
 | Task details, create and edit | /tasks/[id], /tasks/new, /tasks/[id]/edit                |
 | Inbox                         | /notifications                                           |
 
-At 1024px and above use a left sidebar with the five main destinations and links to each community. Keep notifications in the header. Below 1024px use a compact header and labelled menu with Escape dismissal and focus return. Filters sit in a disclosure and live in the URL. On a request, put the person's next step first on small screens. Test at 320px and 200% zoom. Mark current links with aria-current. Use 150ms color transitions on hover, 3px offset focus outlines, text contrast of at least 4.5:1 and reduced-motion alternatives.
+At 1024px and above use a left sidebar with the five main destinations and links to each community. Keep notifications in the header. Below 1024px use a compact header, a bar with the five destinations at the bottom, and a labelled menu with Escape dismissal and focus return for the rest. Filters sit in a disclosure and live in the URL. On a request, put the person's next step first on small screens. Test at 320px and 200% zoom. Mark current links with aria-current. Use 150ms color transitions on hover, 3px offset focus outlines, text contrast of at least 4.5:1 and reduced-motion alternatives.

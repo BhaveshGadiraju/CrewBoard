@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 const HEAD = { cx: -39, cy: -153, r: 36 };
 const BODY =
   "M-137-82 Q-154-105-126-117 Q-57-80 45-125 Q78-139 84-109 Q87-94 69-83 Q4-50 0-16 Q-3 5-28-4 Q-89-22-137-82Z";
-const CREW = ["fill-cream", "fill-butter", "fill-apricot", "fill-mint"];
+const CREW = ["fill-coral", "fill-sun", "fill-[#7fd4ff]", "fill-leaf"];
 
 /** Four people gathering around one piece of work. */
 export function CrewMark({ className }: { className?: string }) {
@@ -26,19 +26,10 @@ export function CrewMark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span
-      className={cn(
-        "flex items-center gap-2 font-display text-xl font-bold tracking-tight",
-        className,
-      )}
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="-200 -200 400 400"
-        className="size-8 -rotate-12 fill-current"
-      >
-        {[0, 90, 180, 270].map((angle) => (
-          <g key={angle} transform={`rotate(${angle})`}>
+    <span className={cn("flex items-center gap-2 font-display text-xl", className)}>
+      <svg aria-hidden="true" viewBox="-200 -200 400 400" className="size-8 -rotate-12">
+        {["#ff6a4d", "#f5b700", "#2f7de1", "#2fa85a"].map((color, i) => (
+          <g key={color} fill={color} transform={`rotate(${90 * i})`}>
             <circle {...HEAD} />
             <path d={BODY} />
           </g>
@@ -50,12 +41,12 @@ export function Logo({ className }: { className?: string }) {
 }
 
 const LOOKS = [
-  "bg-mint text-forest",
-  "bg-butter text-forest",
-  "bg-apricot text-ink",
-  "bg-forest text-mint",
-  "bg-forest text-butter",
-  "bg-mint text-ink",
+  "bg-leaf text-ink",
+  "bg-sun text-ink",
+  "bg-coral text-ink",
+  "bg-[#7fd4ff] text-ink",
+  "bg-[#ffadd0] text-ink",
+  "bg-lilac text-ink",
 ];
 
 function lookFor(id: string) {
@@ -83,7 +74,7 @@ export function Avatar({ id, className }: { id: string; className?: string }) {
   );
 }
 
-const SLOTS = ["fill-mint", "fill-butter", "fill-apricot"];
+const SLOTS = ["fill-leaf", "fill-sun", "fill-coral"];
 
 /** One figure per place on the crew: filled once someone joins. */
 export function CrewSlots({ joined, needed }: { joined: number; needed: number }) {
@@ -99,7 +90,7 @@ export function CrewSlots({ joined, needed }: { joined: number; needed: number }
             className={cn(
               "size-5 stroke-foreground/70",
               i > 0 && "-ml-1",
-              i < joined ? SLOTS[i % SLOTS.length] : "fill-card",
+              i < joined ? cn(SLOTS[i % SLOTS.length], "motion-safe:animate-pop") : "fill-card",
             )}
           >
             <circle cx="10" cy="6" r="3.4" strokeWidth="1.2" />

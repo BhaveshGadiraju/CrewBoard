@@ -3,13 +3,14 @@ import { createCommunity } from "@/app/actions/crew";
 import { PageHeader } from "@/components/shared/bits";
 import { ActionForm, SelectField, SubmitButton, TextArea, TextField } from "@/components/ui/form";
 import { requireProfile } from "@/lib/data";
+import { Page } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Create a community" };
 
 export default async function NewCommunity() {
   await requireProfile();
   return (
-    <>
+    <Page>
       <PageHeader title="Create a community">
         You&rsquo;ll be its first admin and approve who joins.
       </PageHeader>
@@ -46,6 +47,6 @@ export default async function NewCommunity() {
         </label>
         <SubmitButton className="justify-self-start">Create community</SubmitButton>
       </ActionForm>
-    </>
+    </Page>
   );
 }

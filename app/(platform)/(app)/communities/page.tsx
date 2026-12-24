@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card, Empty, PageHeader, Section } from "@/components/shared/bits";
+import { Empty, PageHeader, Section } from "@/components/shared/bits";
 import { ButtonLink } from "@/components/ui/button";
 import { getCommunities, requireProfile } from "@/lib/data";
+import { CommunitySign } from "@/components/motion/community-sign";
+import { Page } from "@/components/motion/page";
 
 export const metadata: Metadata = { title: "Communities" };
 
@@ -10,14 +12,16 @@ type Community = Awaited<ReturnType<typeof getCommunities>>[number];
 
 function CommunityList({ items }: { items: Community[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="stagger grid gap-4 sm:grid-cols-2">
       {items.map((community) => (
         <li key={community.id}>
-          <Link href={`/communities/${community.slug}`} className="block h-full">
-            <Card className="grid h-full content-start gap-2 hover:border-primary">
-              <span className="font-display text-xl font-semibold wrap-anywhere">
-                {community.name}
-              </span>
+          <Link
+            href={`/communities/${community.slug}`}
+            transitionTypes={["walk-in"]}
+            className="block h-full rounded-card motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-spring motion-safe:hover:-translate-y-1"
+          >
+            <CommunitySign id={community.id} className="grid h-full content-start gap-2">
+              <span className="font-display text-xl wrap-anywhere">{community.name}</span>
               {community.description && (
                 <span className="line-clamp-2 text-muted wrap-anywhere">
                   {community.description}
@@ -30,7 +34,7 @@ function CommunityList({ items }: { items: Community[] }) {
                   community.my_role === "admin" &&
                   ", you're an admin"}
               </span>
-            </Card>
+            </CommunitySign>
           </Link>
         </li>
       ))}
@@ -44,7 +48,7 @@ export default async function Communities() {
   const mine = all.filter((c) => c.my_status === "active" || c.my_status === "pending");
   const others = all.filter((c) => !mine.includes(c));
   return (
-    <>
+    <Page>
       <PageHeader
         title="Communities"
         action={
@@ -70,6 +74,6 @@ export default async function Communities() {
           </Empty>
         )}
       </Section>
-    </>
+    </Page>
   );
 }

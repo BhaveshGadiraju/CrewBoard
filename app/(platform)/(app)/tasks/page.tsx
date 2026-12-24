@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { Empty, PageHeader, Status } from "@/components/shared/bits";
 import { ButtonLink } from "@/components/ui/button";
 import { getMyWork, requireProfile } from "@/lib/data";
 import type { TASK_STATUS } from "@/lib/options";
 import { relativeTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { Page, Row } from "@/components/motion/page";
+import { RoomLink, RoomSign } from "@/components/motion/room";
 
 export const metadata: Metadata = { title: "My tasks" };
 
@@ -34,6 +37,7 @@ const APPLICATION = {
 type Row = {
   id: string;
   title: string;
+  category: string;
   status: keyof typeof TASK_STATUS;
   deadline: string;
   community: { name: string };
@@ -62,14 +66,17 @@ export default async function MyTasks({ searchParams }: PageProps<"/tasks">) {
   }[tab]();
 
   return (
-    <>
+    <Page>
       <PageHeader title="My tasks" />
       <div className="grid gap-5">
         <nav aria-label="My tasks" className="flex gap-1 overflow-x-auto border-b border-border">
-          {Object.entries(TABS).map(([key, label]) => (
+          {Object.entries(TABS).map(([key, label], i, all) => (
             <Link
               key={key}
               href={`/tasks?tab=${key}`}
+              transitionTypes={[
+                i > all.findIndex(([name]) => name === tab) ? "next-door" : "back-door",
+              ]}
               aria-current={key === tab ? "page" : undefined}
               className={cn(
                 "flex min-h-11 items-center border-b-2 px-3 -outline-offset-3",
@@ -82,47 +89,64 @@ export default async function MyTasks({ searchParams }: PageProps<"/tasks">) {
             </Link>
           ))}
         </nav>
-        {rows.length ? (
-          <ul className="divide-y divide-border overflow-hidden rounded-card border border-border bg-card">
-            {rows.map(({ task, note }) => (
-              <li key={task.id}>
-                <Link
-                  href={`/tasks/${task.id}`}
-                  className="flex flex-wrap items-center gap-x-6 gap-y-1 p-4 -outline-offset-3 hover:bg-tint/50 sm:px-5"
-                >
-                  <span className="min-w-0 flex-1 basis-64">
-                    <span className="block text-lg font-semibold wrap-anywhere">{task.title}</span>
-                    <span className="block text-sm text-muted">
-                      {task.community.name}
-                      {["open", "in_progress"].includes(task.status) &&
-                        `, due ${relativeTime(task.deadline)}`}
-                    </span>
-                  </span>
-                  {note && (
-                    <span className="rounded-full bg-butter px-2.5 py-1 text-sm font-semibold text-ink">
-                      {note}
-                    </span>
-                  )}
-                  <Status status={task.status} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Empty
-            title={EMPTY[tab][0]}
-            action={
-              tab === "posted" ? (
-                <ButtonLink href="/tasks/new">Ask for help</ButtonLink>
-              ) : (
-                <ButtonLink href="/explore">Explore requests</ButtonLink>
-              )
-            }
-          >
-            {EMPTY[tab][1]}
-          </Empty>
-        )}
+        <ViewTransition
+          key={tab}
+          enter={{ "next-door": "next-door", "back-door": "back-door", default: "none" }}
+          exit={{ "next-door": "next-door", "back-door": "back-door", default: "none" }}
+          default="none"
+        >
+          <div>
+            {rows.length ? (
+              <ul className="grid gap-3">
+                {rows.map(({ task, note }) => (
+                  <Row key={task.id}>
+                    <li className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-spring motion-safe:hover:-translate-y-1">
+                      <RoomSign id={task.id} category={task.category} className="p-0 sm:p-0">
+                        <RoomLink
+                          id={task.id}
+                          title={task.title}
+                          category={task.category}
+                          className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-card p-4 sm:px-6 sm:py-5"
+                        >
+                          <span className="min-w-0 flex-1 basis-64">
+                            <span className="block font-display text-lg wrap-anywhere">
+                              {task.title}
+                            </span>
+                            <span className="block text-sm text-muted">
+                              {task.community.name}
+                              {["open", "in_progress"].includes(task.status) &&
+                                `, due ${relativeTime(task.deadline)}`}
+                            </span>
+                          </span>
+                          {note && (
+                            <span className="rounded-full bg-ink px-2.5 py-1 text-sm font-semibold text-cream">
+                              {note}
+                            </span>
+                          )}
+                          <Status status={task.status} />
+                        </RoomLink>
+                      </RoomSign>
+                    </li>
+                  </Row>
+                ))}
+              </ul>
+            ) : (
+              <Empty
+                title={EMPTY[tab][0]}
+                action={
+                  tab === "posted" ? (
+                    <ButtonLink href="/tasks/new">Ask for help</ButtonLink>
+                  ) : (
+                    <ButtonLink href="/explore">Explore requests</ButtonLink>
+                  )
+                }
+              >
+                {EMPTY[tab][1]}
+              </Empty>
+            )}
+          </div>
+        </ViewTransition>
       </div>
-    </>
+    </Page>
   );
 }

@@ -1,6 +1,13 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  ViewTransition,
+  startTransition,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Check, Clock } from "lucide-react";
 import { Avatar, CrewSlots } from "@/components/shared/figure";
 import { cn } from "@/lib/utils";
@@ -26,7 +33,7 @@ const STEPS: { name: string; line: string; panel: ReactNode }[] = [
     line: "Maya runs the film club. She says what she needs, which skills fit and when it's due.",
     panel: (
       <>
-        <p className="font-display text-2xl font-semibold">Poster for Friday&rsquo;s film night</p>
+        <p className="font-display text-2xl">Poster for Friday&rsquo;s film night</p>
         <p className="mt-2 text-muted">
           One A3 poster for a double feature. We have stills and a rough idea, and we need someone
           with an eye for type.
@@ -49,7 +56,7 @@ const STEPS: { name: string; line: string; panel: ReactNode }[] = [
     line: "Eli wants a first portfolio piece. The request matches his skills, so he sends a short note.",
     panel: (
       <>
-        <p className="mb-5 font-display text-2xl font-semibold">1 person wants to help</p>
+        <p className="mb-5 font-display text-2xl">1 person wants to help</p>
         <Person id={ELI} name="Eli">
           I made the posters for our spring play and I&rsquo;m free on Wednesday. Could I try a
           hand-lettered title?
@@ -82,9 +89,7 @@ const STEPS: { name: string; line: string; panel: ReactNode }[] = [
         <p className="flex items-center gap-2 font-semibold text-primary">
           <Check aria-hidden="true" className="size-5" /> Completed
         </p>
-        <p className="mt-2 font-display text-2xl font-semibold">
-          Poster for Friday&rsquo;s film night
-        </p>
+        <p className="mt-2 font-display text-2xl">Poster for Friday&rsquo;s film night</p>
         <div className="mt-5 grid gap-4">
           <Person id={ELI} name="Eli">
             Designed the poster
@@ -107,7 +112,7 @@ export function Story() {
     if (!move) return;
     event.preventDefault();
     const next = (step + move + STEPS.length) % STEPS.length;
-    setStep(next);
+    startTransition(() => setStep(next));
     tabs.current[next]?.focus();
   }
 
@@ -126,14 +131,14 @@ export function Story() {
             aria-selected={i === step}
             aria-controls="story-panel"
             tabIndex={i === step ? 0 : -1}
-            onClick={() => setStep(i)}
+            onClick={() => startTransition(() => setStep(i))}
             onKeyDown={onKeyDown}
             className={cn(
               "border-t border-border py-5 text-left motion-safe:transition-colors",
               i === step ? "text-foreground" : "text-muted hover:text-foreground",
             )}
           >
-            <span className="flex items-center gap-3 font-display text-2xl font-semibold">
+            <span className="flex items-center gap-3 font-display text-2xl">
               <span
                 aria-hidden="true"
                 className={cn(
@@ -154,9 +159,11 @@ export function Story() {
         id="story-panel"
         aria-labelledby={`story-tab-${step}`}
         tabIndex={0}
-        className="flex min-h-96 items-center rounded-3xl bg-forest p-5 sm:p-10"
+        className="flex min-h-96 items-center rounded-3xl bg-night p-5 sm:p-10"
       >
-        <div className="w-full rounded-card bg-card p-6 sm:p-8">{STEPS[step]?.panel}</div>
+        <ViewTransition key={step} enter="next-door" exit="back-door" default="none">
+          <div className="w-full rounded-card bg-card p-6 sm:p-8">{STEPS[step]?.panel}</div>
+        </ViewTransition>
       </div>
     </div>
   );
